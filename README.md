@@ -31,6 +31,12 @@ From the source code (Windows or Linux, Python 3.12/3.13): `pip install -r requi
 
 (`--zalyshky` = stock, `--spysano` = consumption, `--dovidnyk` = item reference, `--zayavky` = supplier orders; on Linux use `\` instead of `^`.)
 
+## Video tutorials
+
+- [简体中文: 视频教程](https://www.youtube.com/playlist?list=PLd5uvEow9FqA)
+- [English: Video tutorials](https://www.youtube.com/playlist?list=PLYvrPc1MUn4A)
+- [Українська: Відеоуроки](https://www.youtube.com/playlist?list=PLM0yZ0wYSu0o)
+
 ## Input data
 
 Accepted: XLSX/XLSM/XLS, ODS, CSV/TSV/TXT (encoding and delimiter detected), JSON, HTML tables, Excel XML 2003,

@@ -3,6 +3,7 @@
 ## 0.1.0 — 2026-12-27
 - **0.1.0 release candidate: stock, consumption and supplier orders in one report with a payment plan and a purchase forecast.**
 - Documentation clarifies that 0.1.0 is not yet published, currency support depends on the active profile, and languages use localization catalogs.
+- README quick starts link to video tutorial playlists in Simplified Chinese, English and Ukrainian.
 - Inputs: stock, consumption (write-offs), item reference and optional supplier orders from XLSX/XLS/ODS/CSV/JSON/HTML or typed in the program; templates in Ukrainian, English and Simplified Chinese; column-mapping wizard and input profiles for other accounting systems.
 - Report: summary by item group, payment plan and payments list, purchase forecast (seasonality, trend, safety stock), prices, changes since the previous report, problems with a direct link to the cell; XLSX plus a self-contained HTML copy and CSV.
 - Business rules as configuration (profiles): payment parts and triggers, currencies (rates typed by the user, offline), optional intermediary and markup, routes and lead times, materials with their own unit.

@@ -24,6 +24,12 @@ FoilCast 将四张表——**库存**、**消耗（领用出库）**、**物料�
 从源代码运行（Windows 或 Linux，Python 3.12/3.13）：`pip install -r requirements.txt`，然后 `python run_foilcast.py`
 （窗口，需要 PySide6）或 `python run_foilcast.py --cli …`（命令见[英文 README](README.md#quick-start)）。
 
+## 视频教程
+
+- [简体中文: 视频教程](https://www.youtube.com/playlist?list=PLd5uvEow9FqA)
+- [English: Video tutorials](https://www.youtube.com/playlist?list=PLYvrPc1MUn4A)
+- [Українська: Відеоуроки](https://www.youtube.com/playlist?list=PLM0yZ0wYSu0o)
+
 ## 输入数据
 
 支持：XLSX/XLSM/XLS、ODS、CSV/TSV/TXT（自动识别编码和分隔符）、JSON、HTML 表格、Excel XML 2003、粘贴的文本。
