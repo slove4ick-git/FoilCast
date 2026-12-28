@@ -13,6 +13,7 @@ HISTORY = [
      '- Interface and report languages are independent: uk / en / zh-CN (the Chinese translation is a draft awaiting native-speaker review).\n'
      '- Updates are off by default; optional folder or GitHub source with Ed25519-signed manifests.\n'
      '- Windows 10/11 portable build (PyInstaller onedir); engine and tests also run on Linux without the GUI. Synthetic demo data in `demo/`.\n'
+     '- Portable release ZIPs contain one entry per path; the release check rejects duplicate members.\n'
      '- The public input profile of the original installation is generalised as `example_ua_two_row` (neutral names); the exact profile is kept privately as `<program>/profiles/<id>.json` with `extends`; the old id `legacy_ua_1c` falls back to it.\n'
      '- Support policy (`SUPPORT.md`) and project decisions (`docs/DECISIONS.md`).\n'
      '- Own update folder of an installation: extra trusted public keys in `update_keys.local.json` next to the program (the signature check stays mandatory); `tools/gen_keys.py --keys-file`; publishing refuses to overwrite `latest.json` of another program in the same folder.\n'

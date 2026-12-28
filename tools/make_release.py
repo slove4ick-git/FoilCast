@@ -62,7 +62,17 @@ def unpack_and_check(zpath, required, top=None):
         bad = z.testzip()
         if bad:
             errors.append(f"damaged member: {bad}")
-        names = [n for n in z.namelist() if not n.endswith("/")]
+        archive_names = z.namelist()
+        seen = set()
+        duplicates = set()
+        for n in archive_names:
+            if n in seen:
+                duplicates.add(n)
+            seen.add(n)
+        if duplicates:
+            errors.extend(f"duplicate member: {n}" for n in sorted(duplicates))
+            return tmp, tmp, errors
+        names = [n for n in archive_names if not n.endswith("/")]
         for n in names:
             if n.startswith("/") or ".." in n.split("/") or ":" in n:
                 errors.append(f"unsafe path: {n}")
@@ -87,27 +97,29 @@ def unpack_and_check(zpath, required, top=None):
 
 def build_portable(portable_dir, out_dir, version):
     PR.check_build(portable_dir)
-    name = f"FoilCast-{version}-windows-portable"
-    zpath = os.path.join(out_dir, name + ".zip")
+    zpath = os.path.join(out_dir, f"FoilCast-{version}-windows-portable.zip")
     top = f"FoilCast-{version}"
-    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for d, dirs, files in os.walk(portable_dir):
-            dirs[:] = sorted(x for x in dirs if x not in ("output", "logs", "data", "__pycache__"))
+    members = {}
+    for d, dirs, files in os.walk(portable_dir):
+        dirs[:] = sorted(x for x in dirs if x not in ("output", "logs", "data", "__pycache__"))
+        for f in sorted(files):
+            p = os.path.join(d, f)
+            rel = os.path.relpath(p, portable_dir).replace(os.sep, "/")
+            if not _forbidden(rel):
+                members[f"{top}/{rel}"] = p
+    for f in PORTABLE_EXTRA:
+        p = os.path.join(ROOT, f)
+        if os.path.isfile(p):
+            members[f"{top}/{f}"] = p
+    for dname in PORTABLE_EXTRA_DIRS:
+        for d, dirs, files in os.walk(os.path.join(ROOT, dname)):
+            dirs.sort()
             for f in sorted(files):
                 p = os.path.join(d, f)
-                rel = os.path.relpath(p, portable_dir).replace(os.sep, "/")
-                if _forbidden(rel):
-                    continue
-                z.write(p, f"{top}/{rel}")
-        for f in PORTABLE_EXTRA:
-            if os.path.isfile(os.path.join(ROOT, f)):
-                z.write(os.path.join(ROOT, f), f"{top}/{f}")
-        for dname in PORTABLE_EXTRA_DIRS:
-            for d, dirs, files in os.walk(os.path.join(ROOT, dname)):
-                dirs.sort()
-                for f in sorted(files):
-                    p = os.path.join(d, f)
-                    z.write(p, f"{top}/" + os.path.relpath(p, ROOT).replace(os.sep, "/"))
+                members[f"{top}/" + os.path.relpath(p, ROOT).replace(os.sep, "/")] = p
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for arcname, path in members.items():
+            z.write(path, arcname)
     return zpath, top
 
 
