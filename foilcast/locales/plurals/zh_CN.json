@@ -1,0 +1,27 @@
+{
+ "_comment": "复数形式：中文没有复数，仅 other 一种形式。简体中文草稿，需母语者审阅。",
+ "plural.orders": {
+  "other": "{n} 份订单"
+ },
+ "plural.containers": {
+  "other": "{n} 个集装箱"
+ },
+ "plural.items": {
+  "other": "{n} 个物料"
+ },
+ "plural.days": {
+  "other": "{n} 天"
+ },
+ "plural.months": {
+  "other": "{n} 个月"
+ },
+ "plural.rows": {
+  "other": "{n} 行"
+ },
+ "plural.remarks": {
+  "other": "{n} 条问题"
+ },
+ "plural.batches": {
+  "other": "{n} 个批次"
+ }
+}

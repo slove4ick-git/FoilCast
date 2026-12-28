@@ -1,0 +1,50 @@
+{
+ "_comment": "EXAMPLE business profile: letter of credit — 100 % paid by the bank 5 days after shipment, USD, sea + hub + road (the hub stage gives the status \"Awaiting transport across Europe\"), no intermediary (docs/BUSINESS.md).",
+ "id": "example_lc_usd",
+ "title": "Example: letter of credit, USD, sea + hub",
+ "format_version": 1,
+ "extends": "foilcast_native",
+ "business": {
+  "title": "Letter of credit (example)",
+  "intermediary": {
+   "enabled": false
+  },
+  "payment": {
+   "shares": [
+    0,
+    100,
+    0
+   ],
+   "parts": [
+    {
+     "type": "advance",
+     "trigger": {
+      "event": "order",
+      "days": 0
+     }
+    },
+    {
+     "type": "lc",
+     "trigger": {
+      "event": "shipment",
+      "days": 5
+     }
+    }
+   ]
+  },
+  "currencies": {
+   "supported": [
+    "USD",
+    "EUR"
+   ],
+   "default": "USD"
+  },
+  "lead_times": {
+   "production_days": 30,
+   "transit_days": 40
+  },
+  "route": {
+   "default": "sea_europe"
+  }
+ }
+}

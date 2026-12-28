@@ -1,0 +1,19 @@
+name: Feature request
+description: A new report, input format, language or rule
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you need to decide or do?
+      description: The business question, not the solution
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+  - type: textarea
+    id: example
+    attributes:
+      label: Example (synthetic data only)

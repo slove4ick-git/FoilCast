@@ -1,0 +1,872 @@
+{
+  "_comment": "Правила FoilCast. Пріоритет: типові (у програмі) -> цей файл -> параметри запуску. Ключі з '_' ігноруються. Рядки заголовків — номери рядків Excel (з 1); якщо заголовок зсунувся, програма знайде його в перших header_scan_rows рядках і зазначить це в «Проблеми». Четвертий файл «Заявки та оплати» (sources.zayavky, необов'язковий) і правила партій — розділ \"zayavky\".",
+  "lead_times": {
+    "_comment": "Єдине місце для строків (днів). Ті самі значення пишуться на лист «Параметри» файла заявок (tools/build_zayavky_file.py); програма звіряє їх і попереджає про розбіжність. rest_after_port_days — оплата залишку після «Дата відправлення з порту» (типово; постачальник і ручне значення в рядку — у пріоритеті); rest_days — лише прогноз: днів після оплати 2-ї частини авансу, поки дату відправлення з порту не введено.",
+    "production_days": 50,
+    "transit_days": 60,
+    "rest_days": 60,
+    "rest_after_port_days": 20
+  },
+  "stock_status": {
+    "_comment": "B3/B4: «Запасу вистачить, днів» — червоний, якщо менше циклу закупівлі (виготовлення + доставка), жовтий — якщо менше циклу + yellow_extra_days.",
+    "yellow_extra_days": 40
+  },
+  "seasonality": {
+    "_comment": "C6: сезонність прогнозу вмикається сама, коли історія списань ≥ min_months повних місяців.",
+    "enabled": true,
+    "min_months": 12,
+    "min_index": 0.2,
+    "max_index": 3.0
+  },
+  "consolidation": {
+    "_comment": "C5: зведення прогнозу за товщиною (… AL) і шириною (… мм) з назви матеріалу.",
+    "enabled": true,
+    "thickness_regex": "(\\d+(?:[.,]\\d+)?)\\s*(?:мкм|mkm|мк)?\\s*[AАaа][LlЛл]",
+    "width_regex": "(\\d{2,4}(?:[.,]\\d+)?)\\s*мм"
+  },
+  "compare_previous": {
+    "_comment": "C2: порівняння з попереднім звітом — найновіший result_*.xlsx у папці результату.",
+    "enabled": true
+  },
+  "exceptions_file": "templates/exceptions.xlsx",
+  "exceptions_sheet": "Виключені групи",
+  "purchase_forecast": {
+    "_comment": "Прогноз закупівель: середнє списання за avg_months повних місяців; страховий запас safety_months; горизонт horizon_months; min_batch_kg — кратність заявки (0 — немає); shares — частки авансу нових заявок, %.",
+    "enabled": true,
+    "sheet": "Прогноз закупівель",
+    "avg_months": 3,
+    "safety_months": 1.0,
+    "horizon_months": 6,
+    "min_batch_kg": 0.0,
+    "_review_comment": "Одна рекомендована заявка покриває review_months місяців споживання від приходу партії (1–6, типово 2). Запізніла заявка — ще й усі місяці до приходу. Змінюється у «Налаштуваннях»: «Одна заявка — на скільки місяців наперед».",
+    "review_months": 2,
+    "shares": [
+      20.0,
+      60.0,
+      20.0
+    ],
+    "price_source": "zayavky",
+    "_method_comment": "1.17.0: метод прогнозу списання і пов'язані параметри — змінюються у вікні «Налаштування» (розділи «Метод прогнозу списання», «Запас і страховий запас»). method: avg | ly_month | ly_season; stock_days_basis: forecast | history; safety_basis: avg | forecast; level: code | spec; backtest — перевірка точності методів (WAPE).",
+    "method": "ly_season",
+    "season_window": 1,
+    "season_weights": [
+      0.25,
+      0.5,
+      0.25
+    ],
+    "ly_years": "auto",
+    "trend": {
+      "enabled": true,
+      "months": 3,
+      "min": 0.5,
+      "max": 2.0
+    },
+    "outlier_cap": {
+      "enabled": true,
+      "factor": 3.0
+    },
+    "min_history_months": 13,
+    "fallback": "avg",
+    "stock_days_basis": "forecast",
+    "safety_basis": "avg",
+    "show_legacy_stock_days": true,
+    "level": "code",
+    "backtest": {
+      "enabled": true,
+      "months": 12
+    }
+  },
+  "layout": [
+    {
+      "title": "",
+      "header": "merge",
+      "columns": [
+        {
+          "id": "group",
+          "width": 18.2
+        },
+        {
+          "id": "code",
+          "width": 11
+        },
+        {
+          "id": "name",
+          "width": 21
+        },
+        {
+          "id": "price",
+          "width": 12
+        },
+        {
+          "id": "currency",
+          "width": 9
+        },
+        {
+          "id": "days_in",
+          "width": 12
+        },
+        {
+          "id": "date_in",
+          "width": 11
+        },
+        {
+          "id": "days_move",
+          "width": 12
+        },
+        {
+          "id": "date_move",
+          "width": 11
+        }
+      ]
+    },
+    {
+      "title": "Заявки та оплати",
+      "columns": [
+        {
+          "id": "z:date_req",
+          "width": 13
+        },
+        {
+          "id": "z:prod_date",
+          "width": 13
+        },
+        {
+          "id": "z:delivery_date",
+          "width": 13
+        }
+      ]
+    },
+    {
+      "title": "",
+      "header": "merge",
+      "columns": [
+        {
+          "id": "unit",
+          "width": 7
+        }
+      ]
+    },
+    {
+      "title": "КОМПАНІЯ",
+      "columns": [
+        {
+          "id": "ost_qty",
+          "title": "{top} {sub}",
+          "width": 13
+        },
+        {
+          "id": "ost_price",
+          "title": "{sub}",
+          "width": 12,
+          "hidden": true
+        },
+        {
+          "id": "ost_sum",
+          "title": "{sub}",
+          "width": 15,
+          "hidden": true
+        },
+        {
+          "id": "res_qty",
+          "title": "{top} {sub}",
+          "width": 13
+        },
+        {
+          "id": "res_sum",
+          "title": "{sub}",
+          "width": 15,
+          "hidden": true
+        },
+        {
+          "id": "free_qty",
+          "title": "{top} {sub}",
+          "width": 13
+        },
+        {
+          "id": "free_sum",
+          "title": "{sub}",
+          "width": 15,
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "title": "",
+      "header": "row2",
+      "columns": [
+        {
+          "id": "z:qty",
+          "width": 13
+        },
+        {
+          "id": "z:in_production",
+          "width": 13
+        },
+        {
+          "id": "z:supplier_stock",
+          "width": 13
+        },
+        {
+          "id": "z:in_transit_sea",
+          "width": 13
+        },
+        {
+          "id": "z:in_transit_eu",
+          "width": 13
+        },
+        {
+          "id": "z:eu_plan",
+          "width": 13
+        },
+        {
+          "id": "calc:total_all",
+          "width": 13
+        },
+        {
+          "id": "calc:stock_days",
+          "width": 11
+        },
+        {
+          "id": "calc:status",
+          "width": 16
+        }
+      ]
+    },
+    {
+      "title": "План оплат",
+      "columns": [
+        {
+          "id": "z:total",
+          "width": 15
+        },
+        {
+          "id": "z:unpaid",
+          "width": 13
+        },
+        {
+          "id": "z:adv1",
+          "width": 13
+        },
+        {
+          "id": "z:adv1_plan",
+          "width": 11
+        },
+        {
+          "id": "z:adv2_plan",
+          "width": 13
+        },
+        {
+          "id": "z:adv2",
+          "width": 15
+        },
+        {
+          "id": "z:rest_date",
+          "width": 11
+        },
+        {
+          "id": "z:rest_sum",
+          "width": 15
+        }
+      ]
+    },
+    {
+      "title": "{writeoff}",
+      "columns": [
+        {
+          "id": "months",
+          "width": 13
+        }
+      ]
+    }
+  ],
+  "_layout_comment": "Порядок колонок «Зведення»: блоки (title — назва над колонками; header: merge — назва на 2 рядки, row2 — лише 2-й рядок), колонки: id (z:… — заявки, calc:total_all — Всього, months — місяці списання), title ({top}/{sub} — назва з файла), width, hidden.",
+  "header_scan_rows": 30,
+  "group_sources": [
+    "dovidnyk",
+    "zalyshky",
+    "spysano"
+  ],
+  "name_sources": [
+    "dovidnyk",
+    "zalyshky",
+    "spysano"
+  ],
+  "no_group_label": "(Група не визначена)",
+  "only_with_activity": false,
+  "subtotals": "formulas",
+  "months_continuous": true,
+  "month_names": [
+    "Січень",
+    "Лютий",
+    "Березень",
+    "Квітень",
+    "Травень",
+    "Червень",
+    "Липень",
+    "Серпень",
+    "Вересень",
+    "Жовтень",
+    "Листопад",
+    "Грудень"
+  ],
+  "writeoff_block_title": "Списано у виробництво (Кол-во)",
+  "name_mismatch_warn_ratio": 0.5,
+  "output_name": "result_{date}.xlsx",
+  "output_columns": [
+    {
+      "id": "group",
+      "title": "Группа ТМЦ"
+    },
+    {
+      "id": "code",
+      "title": "Внутренний код ТМЦ"
+    },
+    {
+      "id": "name",
+      "title": "Наименование"
+    },
+    {
+      "id": "price",
+      "src": "dovidnyk",
+      "format": "price"
+    },
+    {
+      "id": "currency",
+      "src": "dovidnyk",
+      "format": "text"
+    },
+    {
+      "id": "days_in",
+      "src": "dovidnyk",
+      "format": "int"
+    },
+    {
+      "id": "days_move",
+      "src": "dovidnyk",
+      "format": "int"
+    },
+    {
+      "id": "date_move",
+      "src": "zalyshky",
+      "format": "date"
+    },
+    {
+      "id": "date_in",
+      "src": "zalyshky",
+      "format": "date"
+    },
+    {
+      "id": "unit",
+      "src": "zalyshky",
+      "format": "text"
+    },
+    {
+      "id": "ost_qty",
+      "src": "zalyshky",
+      "format": "qty",
+      "subtotal": true
+    },
+    {
+      "id": "ost_price",
+      "src": "zalyshky",
+      "format": "price"
+    },
+    {
+      "id": "ost_sum",
+      "src": "zalyshky",
+      "format": "money",
+      "subtotal": true
+    },
+    {
+      "id": "res_qty",
+      "src": "zalyshky",
+      "format": "qty",
+      "subtotal": true
+    },
+    {
+      "id": "res_sum",
+      "src": "zalyshky",
+      "format": "money",
+      "subtotal": true
+    },
+    {
+      "id": "free_qty",
+      "src": "zalyshky",
+      "format": "qty",
+      "subtotal": true
+    },
+    {
+      "id": "free_sum",
+      "src": "zalyshky",
+      "format": "money",
+      "subtotal": true
+    }
+  ],
+  "zayavky": {
+    "rules_version": "1.32.0",
+    "block_title": "Заявки та оплати",
+    "today": "",
+    "min_valid_date": "1901-01-01",
+    "move_qty_source": "fact_if_filled",
+    "qty_column": "qty",
+    "skip_arrived": true,
+    "date_fields": [
+      "date_req",
+      "adv1_date",
+      "prod_date",
+      "adv2_date",
+      "port_date",
+      "delivery_date",
+      "rest_date",
+      "rest_paid_date",
+      "poland_plan",
+      "poland_fact",
+      "eu_dispatch"
+    ],
+    "money_fields": [
+      "balance",
+      "total",
+      "adv1",
+      "adv2",
+      "rest_sum"
+    ],
+    "currency_default": "USD",
+    "fx_rates": {
+      "USD": 1.0,
+      "EUR": null
+    },
+    "number_fields": [
+      "qty",
+      "balance",
+      "total",
+      "adv1",
+      "adv2",
+      "qty_fact",
+      "rest_sum",
+      "share1",
+      "share2",
+      "share3",
+      "port_days"
+    ],
+    "columns": [
+      {
+        "id": "date_req",
+        "title": "Дата заявки",
+        "field": "date_req",
+        "format": "date"
+      },
+      {
+        "id": "qty",
+        "title": "К-сть по заявці",
+        "field": "qty",
+        "format": "qty",
+        "subtotal": true
+      },
+      {
+        "id": "total",
+        "title": "Загальна вартість (факт / план), $",
+        "format": "money",
+        "subtotal": true
+      },
+      {
+        "id": "unpaid",
+        "title": "Неоплачено, $",
+        "format": "money",
+        "subtotal": true
+      },
+      {
+        "id": "adv1",
+        "title": "1-ша частина, $",
+        "field": "adv1",
+        "format": "money",
+        "subtotal": true
+      },
+      {
+        "id": "adv1_plan",
+        "title": "Планова дата оплати 1-ї частини",
+        "field": "date_req",
+        "format": "date"
+      },
+      {
+        "id": "prod_date",
+        "title": "Орієнтовна дата виготовлення",
+        "field": "prod_date",
+        "format": "date"
+      },
+      {
+        "id": "adv2_plan",
+        "title": "Планова дата оплати 2-ї частини",
+        "field": "prod_date",
+        "format": "date"
+      },
+      {
+        "id": "adv2",
+        "title": "2-га частина, $",
+        "field": "adv2",
+        "format": "money",
+        "subtotal": true
+      },
+      {
+        "id": "delivery_date",
+        "title": "Орієнтовна дата поставки",
+        "field": "delivery_date",
+        "format": "date"
+      },
+      {
+        "id": "rest_date",
+        "title": "Дата завершальної оплати (планова)",
+        "field": "rest_date",
+        "format": "date"
+      },
+      {
+        "id": "rest_sum",
+        "title": "Завершальна оплата, $",
+        "field": "rest_sum",
+        "format": "money",
+        "subtotal": true
+      },
+      {
+        "id": "in_production",
+        "title": "У виробництві",
+        "format": "qty",
+        "subtotal": true
+      },
+      {
+        "id": "supplier_stock",
+        "title": "Склад постачальника",
+        "format": "qty",
+        "subtotal": true
+      },
+      {
+        "id": "in_transit_sea",
+        "title": "У дорозі (пливе)",
+        "format": "qty",
+        "subtotal": true
+      },
+      {
+        "id": "in_transit_eu",
+        "title": "У дорозі (їде Європою)",
+        "format": "qty",
+        "subtotal": true
+      },
+      {
+        "id": "eu_plan",
+        "title": "Планова дата поставки в Європу",
+        "field": "poland_plan",
+        "format": "date"
+      }
+    ],
+    "state_rules": [
+      {
+        "name": "аванс 60% оплачено, у Європі (маршрут «Європа» / «Україна» або є фактична дата прибуття в Польщу чи відправлення Європою)",
+        "column": "in_transit_eu",
+        "if": "_transit_eu",
+        "cond": "filled"
+      },
+      {
+        "name": "аванс 60% оплачено, контейнер пливе (маршрут «Море + Європа»)",
+        "column": "in_transit_sea",
+        "if": "_transit_sea",
+        "cond": "filled"
+      },
+      {
+        "name": "виготовлено (дата виготовлення ≤ сьогодні), аванс 60% не оплачено",
+        "column": "supplier_stock",
+        "if": "prod_date",
+        "cond": "reached"
+      },
+      {
+        "name": "аванс 20% оплачено",
+        "column": "in_production",
+        "if": "adv1_date",
+        "cond": "filled"
+      }
+    ],
+    "hide_rules": [
+      {
+        "name": "аванс 20% оплачено",
+        "if": "adv1_date",
+        "hide": [
+          "adv1",
+          "adv1_plan"
+        ]
+      },
+      {
+        "name": "аванс 60% оплачено (чекаємо прихід)",
+        "if": "adv2_date",
+        "hide": [
+          "adv1",
+          "adv1_plan",
+          "adv2",
+          "adv2_plan",
+          "prod_date"
+        ]
+      },
+      {
+        "name": "залишок оплачено",
+        "if": "rest_paid_date",
+        "hide": [
+          "adv1",
+          "adv1_plan",
+          "adv2",
+          "adv2_plan",
+          "prod_date",
+          "rest_date",
+          "rest_sum"
+        ]
+      }
+    ],
+    "unpaid_parts": [
+      {
+        "sum": "adv1",
+        "paid_if": "adv1_date"
+      },
+      {
+        "sum": "adv2",
+        "paid_if": "adv2_date"
+      },
+      {
+        "sum": "rest_sum",
+        "paid_if": "rest_paid_date"
+      }
+    ],
+    "multi_batch_dates": "earliest",
+    "currency": "$",
+    "adv2_share": 0.6,
+    "adv1_share": 0.2,
+    "forecast": {
+      "enabled": true,
+      "font_color": "808080"
+    },
+    "overpaid_title": "Переплата / до повернення",
+    "calc_tolerance": 1.0,
+    "no_advance_warn_days": 30,
+    "max_valid_year": 2100,
+    "date_order": [
+      "date_req",
+      "adv1_date",
+      "prod_date",
+      "adv2_date",
+      "port_date",
+      "delivery_date",
+      "rest_paid_date"
+    ],
+    "multi_batch_fill": "E4DFEC",
+    "payment_types": [
+      {
+        "id": "adv1",
+        "title": "1-ша частина",
+        "sum": "adv1",
+        "paid_if": "adv1_date",
+        "plan": "date_req"
+      },
+      {
+        "id": "adv2",
+        "title": "2-га частина",
+        "sum": "adv2",
+        "paid_if": "adv2_date",
+        "plan": "prod_date"
+      },
+      {
+        "id": "rest",
+        "title": "Завершальна оплата",
+        "sum": "rest_sum",
+        "paid_if": "rest_paid_date",
+        "plan": "rest_date"
+      }
+    ],
+    "payment_plan": {
+      "sheet": "План оплат",
+      "data_sheet": "Оплати_список",
+      "default_mode": "Протерміновані + оплати на N днів наперед",
+      "default_days": 7,
+      "plan_days": 14,
+      "chart_days": 30,
+      "chart_weeks": 13,
+      "list_order": [
+        "Завершальна оплата",
+        "2-га частина",
+        "1-ша частина"
+      ],
+      "include_forecast_default": "Ні",
+      "modes": [
+        "Протерміновані",
+        "Оплати на N днів наперед",
+        "Протерміновані + оплати на N днів наперед"
+      ]
+    },
+    "_comment": "Правила 4-го файла (rules_version має збігатися з програмою, інакше розділ ігнорується з попередженням). Кожен рядок — партія; правила діють лише на свою партію. today: '' = системна дата або 'РРРР-ММ-ДД'. state_rules — у порядку пріоритету: перше правило, що спрацювало, переносить кількість у свою колонку (cond: filled — заповнено; reached — дата ≤ сьогодні). hide_rules: if — поле вхідного файла, hide — id колонок зведення. unpaid_parts: частини, що віднімаються від загальної вартості, якщо заповнено paid_if. skip_arrived: партії з «Прихід» не включати. payment_types: відкриті платежі для листа «План оплат» (sum — сума, paid_if — фактична дата оплати, plan — планова дата). payment_plan: назви листів, режими, днів наперед за замовчуванням. currency — валюта в заголовках; forecast — прогноз порожніх дат; calc_tolerance — допуск ZCalcMismatch; no_advance_warn_days — ZNoAdvance; date_order — перевірка послідовності дат. Частки авансу партії — колонки «1-ша / 2-га / 3-тя частина авансу, %» вхідного файла (sources.zayavky.fields.share1..3); adv1_share / adv2_share використовуються лише для файлів без цих колонок. overpaid_title — назва рядка переплат у «План оплат». payment_plan.chart_days / chart_weeks — графік оплат по тижнях; include_forecast_default — чи додавати прогнозні закупівлі в план (Так/Ні). Постачальник партії — колонка «Постачальник» файла заявок; його частки — лист «Постачальники» того ж файла; пріоритет: ручні частки рядка → постачальник → типові. 1.20.0: валюта партії USD/EUR/UAH — суми у валюті партії, без перерахунку (fx_rates — довідково); маршрут — лист «Постачальники» → «Строки за папками» шаблону виключень → «Море + Європа»; «У дорозі» — in_transit_sea, доки немає фактичної дати прибуття в Польщу, далі in_transit_eu."
+  },
+  "report_date": {
+    "_comment": "D1/D2: дата звіту (для станів партій, прогнозів, плиток). source: stock — з заголовка «Остаток на ДД.ММ.РРРР» файла Залишків; system — системна дата. zayavky.today / --today мають пріоритет. max_gap_days — допуск розбіжності дат файлів (StaleFiles).",
+    "source": "stock",
+    "max_gap_days": 7
+  },
+  "hide_service_sheets": true,
+  "_problems_visibility_comment": "1.20.0: видимість попереджень за кодом: {\"ZLeadByFolder\": {\"app\": false, \"file\": true}} — app: у вікні програми; file: у файлі результату («Проблеми», «Огляд»). Типово обидва true. Змінюється у «Налаштування» → «Попередження…».",
+  "problems_visibility": {},
+  "_profiles_comment": "1.21.0: профілі обробки. foil — фольга (Залишки + Списано + Довідник + Заявки, прогноз). lak — лаки: лише Довідник ТМЦ + файл заявок, без прогнозу; післяоплата 0/100/0, виготовлення = заявка + 20 дн., маршрут «Європа», валюта EUR. Профіль обирається у вікні програми («Матеріал») або --profile у CLI; значення профілю накладаються на налаштування.",
+  "profile": "foil",
+  "profiles": {
+    "lak": {
+      "title": "Лаки",
+      "file_suffix": "_Лаки",
+      "only_with_activity": true,
+      "sources": {
+        "zalyshky": {
+          "required": false
+        },
+        "spysano": {
+          "required": false
+        },
+        "zayavky": {
+          "required": true,
+          "optional_fields": [
+            "name",
+            "balance",
+            "arrived",
+            "share1",
+            "share2",
+            "share3",
+            "supplier",
+            "port_date",
+            "port_days",
+            "uktzed",
+            "order_id1",
+            "order_id2",
+            "unit",
+            "currency",
+            "poland_plan",
+            "poland_fact",
+            "eu_dispatch",
+            "terms_sp",
+            "terms_uk",
+            "adv1",
+            "adv1_date",
+            "adv2",
+            "delivery_date",
+            "qty_fact",
+            "rest_date",
+            "rest_sum",
+            "rest_paid_date"
+          ]
+        }
+      },
+      "lead_times": {
+        "production_days": 20
+      },
+      "report_date": {
+        "source": "system"
+      },
+      "purchase_forecast": {
+        "enabled": false,
+        "shares": [
+          0,
+          100,
+          0
+        ]
+      },
+      "zayavky": {
+        "currency_default": "EUR",
+        "route_default": "Європа",
+        "block_title": "Заявки та оплати (лаки)"
+      },
+      "apply_exclusions": false,
+      "layout_strict": true,
+      "layout_no_auto_calc": true,
+      "layout": [
+        {
+          "title": "",
+          "header": "merge",
+          "columns": [
+            {
+              "id": "group",
+              "width": 18.2
+            },
+            {
+              "id": "code",
+              "width": 11
+            },
+            {
+              "id": "name",
+              "width": 28
+            },
+            {
+              "id": "price",
+              "width": 12
+            },
+            {
+              "id": "currency",
+              "width": 9
+            }
+          ]
+        },
+        {
+          "title": "Заявки та оплати (лаки)",
+          "columns": [
+            {
+              "id": "z:date_req",
+              "width": 13
+            },
+            {
+              "id": "z:prod_date",
+              "width": 13,
+              "title": "Планова дата виготовлення"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "header": "row2",
+          "columns": [
+            {
+              "id": "z:qty",
+              "width": 13
+            },
+            {
+              "id": "z:in_production",
+              "width": 13
+            },
+            {
+              "id": "z:supplier_stock",
+              "width": 15,
+              "title": "Склад постачальника (готове, неоплачене)"
+            },
+            {
+              "id": "z:in_transit_eu",
+              "width": 13
+            }
+          ]
+        },
+        {
+          "title": "План оплат",
+          "columns": [
+            {
+              "id": "z:total",
+              "width": 15
+            },
+            {
+              "id": "z:unpaid",
+              "width": 13
+            },
+            {
+              "id": "z:rest_date",
+              "width": 13
+            },
+            {
+              "id": "z:rest_sum",
+              "width": 15
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "_markup_comment": "1.22.0: націнка посередника Intermediary, % від суми платежу постачальнику (Intermediary - виробник). Типово default_pct; окремі папки / коди — шаблон виключень, лист «Націнка посередника» (повний шлях «Группа ТМЦ» або Внутренний код ТМЦ). Змінюється у «Налаштування».",
+  "markup": {
+    "default_pct": 5.0,
+    "supplier_suffix": "(Intermediary - виробник)",
+    "markup_title": "Націнка (COMPANY - Intermediary)",
+    "total_title": "Разом COMPANY → Intermediary"
+  }
+}

@@ -1,0 +1,120 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    name: secret / personal-data scan (strict)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan for secrets, keys, personal paths and real company names
+        run: python -B tools/scan_public.py --strict
+
+  engine-tests:
+    name: engine tests (Linux, headless, synthetic data)
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install engine dependencies (no GUI)
+        run: python -m pip install "openpyxl>=3.1.2,<3.2" "xlrd>=2.0.1,<3" "cryptography>=42,<51"
+      - name: Engine self-test
+        run: python tests/selftest.py
+      - name: Demand forecast
+        run: python tests/demand_test.py
+      - name: Updates (signatures, hashes, folder / GitHub simulated, installer)
+        run: python tests/update_test.py
+      - name: Localization keys, placeholders, plurals, pseudo-locale
+        run: |
+          python tools/i18n_extract.py --check
+          python tests/i18n_test.py
+      - name: Profiles, import, templates, business rules, exports
+        run: |
+          python tests/profile_test.py
+          python tests/import_test.py
+          python tests/phase4_test.py
+          python tests/phase5b_test.py
+          python tests/phase6_test.py
+          python tests/phase6b_test.py
+          python tests/phase7_test.py
+      - name: Golden reference
+        run: python tests/golden.py --check
+      - name: Release scenario (template -> report in uk / en / zh-CN, demo, docs, release tools)
+        run: python tests/release_test.py
+      - name: Generated files are up to date
+        run: |
+          python tools/gen_native_profile.py --check
+          python tools/gen_schema_doc.py --check
+          python tools/gen_glossary.py --check
+          python tools/make_demo.py --check
+
+  gui-offscreen:
+    name: GUI tests (Qt offscreen, Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System libraries for Qt
+        run: sudo apt-get update && sudo apt-get install -y libgl1 libegl1 libxkbcommon0 libdbus-1-3 libfontconfig1 fonts-dejavu-core
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: GUI smoke and window tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python tests/gui_smoke.py
+          python tests/gui_phase4_test.py
+          python tests/gui_phase5_test.py
+
+  windows-build:
+    # Builds the portable onedir folder. It only proves that the build works and the EXE starts in console mode;
+    # it is NOT a check of the GUI (no person looks at the windows).
+    name: Windows portable build (PyInstaller onedir)
+    runs-on: windows-latest
+    needs: [scan, engine-tests]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt -r requirements-build.txt
+          python -m pip check
+      - name: PyInstaller
+        run: python -m PyInstaller --noconfirm --clean --workpath build\w --distpath dist FoilCast.spec
+      - name: Structure and console start
+        shell: pwsh
+        run: |
+          foreach ($f in "FoilCast.exe","FoilCast_DEBUG.exe","FoilCastUpdater.exe","_internal") {
+            if (-not (Test-Path "dist\FoilCast\$f")) { throw "missing $f" }
+          }
+          & dist\FoilCast\FoilCast_DEBUG.exe --version
+          if ($LASTEXITCODE -ne 0) { throw "--version failed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FoilCast-portable-unsigned-${{ github.sha }}
+          path: dist/FoilCast
+          retention-days: 14

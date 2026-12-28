@@ -1,0 +1,81 @@
+{
+ "_comment": "EXAMPLE business profile: a supplier in China shipped by sea straight to the destination port (no hub), paid in CNY with a 30/70 scheme (the 2nd part 10 days after shipment), no intermediary. The route is defined in the profile (business.routes). Edit a copy for your own company (docs/BUSINESS.md).",
+ "id": "example_cn_cny_sea",
+ "title": "Example: supplier in China, CNY, 30/70, by sea, no intermediary",
+ "format_version": 1,
+ "extends": "foilcast_native",
+ "business": {
+  "title": "Supplier in China, by sea (example)",
+  "intermediary": {
+   "enabled": false
+  },
+  "payment": {
+   "shares": [
+    30,
+    70,
+    0
+   ],
+   "parts": [
+    {
+     "type": "advance",
+     "trigger": {
+      "event": "order",
+      "days": 0
+     }
+    },
+    {
+     "type": "final",
+     "trigger": {
+      "event": "shipment",
+      "days": 10
+     }
+    }
+   ]
+  },
+  "currencies": {
+   "supported": [
+    "CNY",
+    "USD",
+    "EUR"
+   ],
+   "default": "CNY",
+   "symbols": {
+    "CNY": "¥"
+   },
+   "fx_rates": {
+    "CNY": null,
+    "USD": null
+   }
+  },
+  "lead_times": {
+   "production_days": 30,
+   "transit_days": 35,
+   "rest_days": 0,
+   "rest_after_port_days": 0
+  },
+  "routes": {
+   "sea_direct": {
+    "label": {
+     "uk": "Морем напряму",
+     "en": "By sea, direct",
+     "zh-CN": "海运直达"
+    },
+    "stages": [
+     "production",
+     "sea"
+    ],
+    "aliases": [
+     "sea",
+     "морем",
+     "海运"
+    ],
+    "lead_times": {
+     "transit_days": 35
+    }
+   }
+  },
+  "route": {
+   "default": "sea_direct"
+  }
+ }
+}

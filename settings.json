@@ -1,0 +1,3 @@
+{
+  "_comment": "FoilCast user settings: put here ONLY the values that differ from the defaults (the settings window of the program writes them for you). An empty file means defaults. Business rules (payment scheme, intermediary, currencies, lead times) live in the input-format profile: see docs/BUSINESS.md."
+}

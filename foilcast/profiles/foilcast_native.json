@@ -1,0 +1,601 @@
+{
+ "_comment": "Нейтральний («рідний») формат FoilCast: заголовок колонки = канонічне ім'я поля, один рядок заголовків, аркуші/ключі JSON = id сутностей (items, stock, consumption, orders). ЗГЕНЕРОВАНО зі схеми (foilcast/model/schema.py): tools/gen_native_profile.py — не редагуйте вручну; для своєї системи скопіюйте example_ua_two_row.json.",
+ "id": "foilcast_native",
+ "title": "FoilCast native (neutral field names)",
+ "format_version": 1,
+ "sources": {
+  "dovidnyk": {
+   "label": "Довідник номенклатури",
+   "sheet": "items",
+   "header_row": 1,
+   "header_rows_count": 1,
+   "fields": {
+    "code": [
+     "item_code",
+     "Код",
+     "Item code",
+     "物料编码"
+    ],
+    "group": [
+     "group_path",
+     "Група (шлях)",
+     "Group (path)",
+     "物料分组(路径)"
+    ],
+    "name": [
+     "name",
+     "Найменування",
+     "Item name",
+     "物料名称"
+    ],
+    "price": [
+     "price",
+     "Ціна",
+     "单价"
+    ],
+    "currency": [
+     "currency",
+     "Валюта",
+     "币种"
+    ],
+    "days_in": [
+     "days_since_receipt",
+     "Днів з останнього приходу",
+     "Days since last receipt",
+     "距上次入库天数"
+    ],
+    "days_move": [
+     "days_since_move",
+     "Днів з останнього руху",
+     "Days since last movement",
+     "距上次异动天数"
+    ]
+   },
+   "optional_fields": [
+    "group",
+    "name",
+    "price",
+    "currency",
+    "days_in",
+    "days_move"
+   ]
+  },
+  "zalyshky": {
+   "label": "Залишки",
+   "sheet": "stock",
+   "header_row": 1,
+   "header_rows_count": 1,
+   "fields": {
+    "code": [
+     "item_code",
+     "Код",
+     "Item code",
+     "物料编码"
+    ],
+    "name": [
+     "name",
+     "Найменування",
+     "Item name",
+     "物料名称"
+    ],
+    "group": [
+     "group_path",
+     "Група (шлях)",
+     "Group (path)",
+     "物料分组(路径)"
+    ],
+    "date_move": [
+     "last_move_date",
+     "Дата останнього руху",
+     "Last movement date",
+     "最后异动日期"
+    ],
+    "date_in": [
+     "last_receipt_date",
+     "Дата останнього приходу",
+     "Last receipt date",
+     "最后入库日期"
+    ],
+    "unit": [
+     "unit",
+     "Од. виміру",
+     "计量单位"
+    ],
+    "ost_qty": [
+     "qty",
+     "Залишок",
+     "Balance",
+     "库存数量"
+    ],
+    "ost_price": [
+     "unit_price",
+     "Ціна залишку",
+     "Balance unit price",
+     "库存单价"
+    ],
+    "ost_sum": [
+     "amount",
+     "Вартість залишку",
+     "Balance amount",
+     "库存金额"
+    ],
+    "res_qty": [
+     "reserved_qty",
+     "Резерв",
+     "Reserved quantity",
+     "预留数量"
+    ],
+    "res_sum": [
+     "reserved_amount",
+     "Вартість резерву",
+     "Reserved amount",
+     "预留金额"
+    ],
+    "free_qty": [
+     "free_qty",
+     "Вільний залишок",
+     "Free quantity",
+     "可用数量"
+    ],
+    "free_sum": [
+     "free_amount",
+     "Вартість вільного залишку",
+     "Free amount",
+     "可用金额"
+    ],
+    "as_of": [
+     "as_of",
+     "Залишки на дату",
+     "Balance as of",
+     "库存截止日期"
+    ],
+    "warehouse": [
+     "warehouse",
+     "Склад",
+     "仓库"
+    ]
+   },
+   "optional_fields": [
+    "name",
+    "group",
+    "date_move",
+    "date_in",
+    "unit",
+    "ost_price",
+    "ost_sum",
+    "res_qty",
+    "res_sum",
+    "free_qty",
+    "free_sum",
+    "as_of",
+    "warehouse"
+   ]
+  },
+  "spysano": {
+   "label": "Списання (споживання)",
+   "sheet": "consumption",
+   "header_row": 1,
+   "header_rows_count": 1,
+   "fields": {
+    "code": [
+     "item_code",
+     "Код",
+     "Item code",
+     "物料编码"
+    ],
+    "date": [
+     "date",
+     "Дата списання",
+     "Consumption date",
+     "消耗日期"
+    ],
+    "qty": [
+     "qty",
+     "Списано",
+     "Written off",
+     "消耗数量"
+    ],
+    "name": [
+     "name",
+     "Найменування",
+     "Item name",
+     "物料名称"
+    ],
+    "group": [
+     "group_path",
+     "Група (шлях)",
+     "Group (path)",
+     "物料分组(路径)"
+    ]
+   },
+   "optional_fields": [
+    "name",
+    "group"
+   ]
+  },
+  "zayavky": {
+   "label": "Заявки та оплати",
+   "sheet": "orders",
+   "header_row": 1,
+   "header_rows_count": 1,
+   "fields": {
+    "code": [
+     "item_code",
+     "Код",
+     "Item code",
+     "物料编码"
+    ],
+    "date_req": [
+     "request_date",
+     "Дата заявки",
+     "Order date",
+     "订单日期"
+    ],
+    "name": [
+     "name",
+     "Найменування",
+     "Item name",
+     "物料名称"
+    ],
+    "qty": [
+     "qty_planned",
+     "Кількість планова",
+     "Planned quantity",
+     "计划数量"
+    ],
+    "qty_fact": [
+     "qty_actual",
+     "Кількість фактична",
+     "Actual quantity",
+     "实际数量"
+    ],
+    "total": [
+     "total_amount",
+     "Сума замовлення",
+     "Order amount",
+     "订单总额"
+    ],
+    "balance": [
+     "balance",
+     "Баланс (неоплачено)",
+     "Balance (unpaid)",
+     "未付余额"
+    ],
+    "currency": [
+     "currency",
+     "Валюта",
+     "币种"
+    ],
+    "unit": [
+     "unit",
+     "Од. виміру",
+     "计量单位"
+    ],
+    "supplier": [
+     "supplier",
+     "Постачальник",
+     "供应商"
+    ],
+    "adv1": [
+     "adv1_amount",
+     "1-ша частина, сума",
+     "1st part, amount",
+     "第一笔付款金额"
+    ],
+    "adv1_date": [
+     "adv1_paid_date",
+     "1-ша частина, дата оплати",
+     "1st part, paid on",
+     "第一笔付款日期(实付)"
+    ],
+    "adv2": [
+     "adv2_amount",
+     "2-га частина, сума",
+     "2nd part, amount",
+     "第二笔付款金额"
+    ],
+    "adv2_date": [
+     "adv2_paid_date",
+     "2-га частина, дата оплати",
+     "2nd part, paid on",
+     "第二笔付款日期(实付)"
+    ],
+    "rest_sum": [
+     "rest_amount",
+     "Залишок, сума",
+     "Final part, amount",
+     "尾款金额"
+    ],
+    "rest_date": [
+     "rest_planned_date",
+     "Залишок, планова дата",
+     "Final part, planned date",
+     "尾款计划日期"
+    ],
+    "rest_paid_date": [
+     "rest_paid_date",
+     "Залишок, дата оплати",
+     "Final part, paid on",
+     "尾款付款日期(实付)"
+    ],
+    "share1": [
+     "share1_pct",
+     "1-ша частина, %",
+     "1st part, %",
+     "第一笔比例(%)"
+    ],
+    "share2": [
+     "share2_pct",
+     "2-га частина, %",
+     "2nd part, %",
+     "第二笔比例(%)"
+    ],
+    "share3": [
+     "share3_pct",
+     "Залишок, %",
+     "Final part, %",
+     "尾款比例(%)"
+    ],
+    "port_days": [
+     "rest_days_after_port",
+     "Оплата залишку від порту, днів",
+     "Final payment days after port",
+     "离港后尾款天数"
+    ],
+    "prod_date": [
+     "production_date",
+     "Планова дата виготовлення",
+     "Planned production date",
+     "计划生产日期"
+    ],
+    "delivery_date": [
+     "delivery_date",
+     "Планова дата поставки",
+     "Planned delivery date",
+     "计划交货日期"
+    ],
+    "port_date": [
+     "port_ship_date",
+     "Дата відправлення з порту",
+     "Port departure date",
+     "离港日期"
+    ],
+    "poland_plan": [
+     "hub_arrival_plan",
+     "Планова дата прибуття в хаб",
+     "Hub arrival, planned",
+     "中转仓计划到达日期"
+    ],
+    "poland_fact": [
+     "hub_arrival_fact",
+     "Фактична дата прибуття в хаб",
+     "Hub arrival, actual",
+     "中转仓实际到达日期"
+    ],
+    "eu_dispatch": [
+     "eu_dispatch_date",
+     "Дата відправлення з хабу",
+     "Dispatch from hub",
+     "中转仓发运日期"
+    ],
+    "arrived": [
+     "arrived",
+     "Прихід",
+     "已到货"
+    ],
+    "uktzed": [
+     "hs_code",
+     "Код УКТЗЕД / HS",
+     "HS code",
+     "海关编码(HS)"
+    ],
+    "order_id1": [
+     "order_ref",
+     "Внутрішній номер замовлення",
+     "Internal order no.",
+     "内部订单号"
+    ],
+    "order_id2": [
+     "supplier_order_ref",
+     "Номер замовлення постачальника",
+     "Supplier order no.",
+     "供应商订单号"
+    ],
+    "terms_sp": [
+     "delivery_terms_1",
+     "Умови доставки 1",
+     "Delivery terms 1",
+     "交货条款 1"
+    ],
+    "terms_uk": [
+     "delivery_terms_2",
+     "Умови доставки 2",
+     "Delivery terms 2",
+     "交货条款 2"
+    ]
+   },
+   "optional_fields": [
+    "name",
+    "qty_fact",
+    "balance",
+    "currency",
+    "unit",
+    "supplier",
+    "adv1",
+    "adv1_date",
+    "adv2",
+    "adv2_date",
+    "rest_sum",
+    "rest_date",
+    "rest_paid_date",
+    "share1",
+    "share2",
+    "share3",
+    "port_days",
+    "prod_date",
+    "delivery_date",
+    "port_date",
+    "poland_plan",
+    "poland_fact",
+    "eu_dispatch",
+    "arrived",
+    "uktzed",
+    "order_id1",
+    "order_id2",
+    "terms_sp",
+    "terms_uk"
+   ],
+   "required": false,
+   "empty_code_check_fields": [
+    "date_req",
+    "name",
+    "qty",
+    "total",
+    "adv1_date",
+    "adv2_date",
+    "qty_fact",
+    "port_date",
+    "rest_paid_date"
+   ]
+  }
+ },
+ "detect": {
+  "order": [
+   "zayavky",
+   "spysano",
+   "zalyshky",
+   "dovidnyk"
+  ],
+  "zayavky": [
+   "request_date",
+   "Дата заявки",
+   "Order date",
+   "订单日期"
+  ],
+  "spysano": [
+   "date",
+   "Дата списання",
+   "Consumption date",
+   "消耗日期"
+  ],
+  "zalyshky": [
+   "qty",
+   "Залишок",
+   "Balance",
+   "库存数量",
+   "unit_price",
+   "Ціна залишку",
+   "Balance unit price",
+   "库存单价",
+   "reserved_qty",
+   "Резерв",
+   "Reserved quantity",
+   "预留数量",
+   "free_qty",
+   "Вільний залишок",
+   "Free quantity",
+   "可用数量",
+   "last_receipt_date",
+   "Дата останнього приходу",
+   "Last receipt date",
+   "最后入库日期",
+   "as_of",
+   "Залишки на дату",
+   "Balance as of",
+   "库存截止日期"
+  ],
+  "dovidnyk": [
+   "price",
+   "Ціна",
+   "单价",
+   "currency",
+   "Валюта",
+   "币种",
+   "days_since_receipt",
+   "Днів з останнього приходу",
+   "Days since last receipt",
+   "距上次入库天数",
+   "group_path",
+   "Група (шлях)",
+   "Group (path)",
+   "物料分组(路径)",
+   "name",
+   "Найменування",
+   "Item name",
+   "物料名称"
+  ]
+ },
+ "hierarchy": {
+  "separator": "/",
+  "root": "",
+  "max_depth": 7
+ },
+ "formats": {
+  "decimal": "auto",
+  "default_decimal": ".",
+  "date_order": "auto",
+  "default_date_order": "DMY"
+ },
+ "aliases": {
+  "unit_kg": [
+   "kg",
+   "кг",
+   "公斤",
+   "千克",
+   ""
+  ],
+  "flag_false": [
+   "no",
+   "ні",
+   "нет",
+   "0",
+   "false",
+   "否",
+   "不"
+  ],
+  "match_mode": {
+   "name": [
+    "name"
+   ],
+   "path": [
+    "path"
+   ]
+  },
+  "null_values": [
+   "-",
+   "--",
+   "n/a",
+   "na",
+   "null",
+   "none",
+   "无",
+   "空"
+  ],
+  "currency": {
+   "USD": [
+    "usd",
+    "$",
+    "us$",
+    "us dollar"
+   ],
+   "EUR": [
+    "eur",
+    "€",
+    "euro"
+   ],
+   "CNY": [
+    "cny",
+    "rmb",
+    "元",
+    "人民币",
+    "yuan",
+    "renminbi"
+   ],
+   "UAH": [
+    "uah",
+    "грн",
+    "₴"
+   ]
+  }
+ }
+}

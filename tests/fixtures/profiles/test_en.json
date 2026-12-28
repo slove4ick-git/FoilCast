@@ -1,0 +1,355 @@
+{
+ "_comment": "ТЕСТОВИЙ профіль (синтетичний): англомовні заголовки. Доводить, що engine керується профілем, а не вшитими заголовками. Не для користувачів.",
+ "id": "test_en",
+ "title": "Test profile: English headers (synthetic)",
+ "format_version": 1,
+ "sources": {
+  "zalyshky": {
+   "label": "Stock",
+   "sheet": "",
+   "header_row": 1,
+   "header_rows_count": 2,
+   "fields": {
+    "code": "Item code",
+    "name": "Item name",
+    "group": "Item group",
+    "date_move": "Last movement date",
+    "date_in": "Last receipt date",
+    "unit": "Unit",
+    "ost_qty": "Balance at*|Qty",
+    "ost_price": "Balance at*|Unit price",
+    "ost_sum": "Balance at*|Amount",
+    "res_qty": "Reserved|Qty",
+    "res_sum": "Reserved|Amount",
+    "free_qty": "Available balance|Qty",
+    "free_sum": "Available balance|Amount"
+   },
+   "optional_fields": [
+    "name",
+    "group"
+   ]
+  },
+  "spysano": {
+   "label": "Consumption",
+   "sheet": "",
+   "header_row": 5,
+   "header_rows_count": 1,
+   "fields": {
+    "code": "Item code",
+    "date": "Operation date",
+    "qty": "Qty",
+    "group": "Item group",
+    "name": "Item (accounting object)"
+   },
+   "optional_fields": [
+    "group",
+    "name"
+   ]
+  },
+  "dovidnyk": {
+   "label": "Item reference",
+   "sheet": "",
+   "header_row": 4,
+   "header_rows_count": 1,
+   "fields": {
+    "code": "Item code",
+    "group": "Item group",
+    "name": "Item name",
+    "price": "Sales price",
+    "currency": "Sales price currency",
+    "days_in": "Days since last receipt",
+    "days_move": "Days since last movement"
+   },
+   "optional_fields": [
+    "group"
+   ]
+  },
+  "zayavky": {
+   "label": "Заявки та оплати",
+   "sheet": "",
+   "header_row": 2,
+   "header_rows_count": 1,
+   "required": false,
+   "fields": {
+    "code": "Внутренний код ТМЦ",
+    "date_req": "Дата заявки",
+    "name": [
+     "Наименование",
+     "Продукт, опис"
+    ],
+    "qty": [
+     "Кількість планова",
+     "Кількість, кг",
+     "Кіл-ть по замовленню, ПЛАНОВА"
+    ],
+    "balance": [
+     "Баланс",
+     "Баланс, $",
+     "Баланс, євро",
+     "Баланс (неоплачено)"
+    ],
+    "total": [
+     "Сума по замовленню",
+     "Загальна вартість, $",
+     "Загальна вартість, євро",
+     "Загальна вартість"
+    ],
+    "adv1": [
+     "1-ша частина",
+     "Аванс (20%)",
+     "Аванс (20%), $",
+     "Аванс (20%), євро"
+    ],
+    "adv1_date": [
+     "Дата оплати 1-ї частини (фактична)",
+     "Дата оплати авансу 20% (фактична)",
+     "Дата оплати авансу 20%"
+    ],
+    "prod_date": [
+     "Орієнтовна дата виготовлення",
+     "Планова дата виготовлення лаку",
+     "Планова дата виготовлення"
+    ],
+    "adv2_date": [
+     "Дата оплати 2-ї частини (фактична)",
+     "Дата оплати авансу 60% (фактична)",
+     "Дата оплати авансу 60%",
+     "Фактична дата оплати (після неї — «У дорозі»)",
+     "Фактична дата оплати, щоб виїхало від виробника"
+    ],
+    "adv2": [
+     "2-га частина",
+     "2-га частина авансу 60%",
+     "2-га частина авансу 60%, $",
+     "2-га частина авансу 60%, євро"
+    ],
+    "delivery_date": "Орієнтовна дата поставки",
+    "qty_fact": [
+     "Кількість фактична",
+     "Кількість фактична, кг",
+     "Кіл-ть по замовленню, ФАКТИЧНА"
+    ],
+    "port_date": [
+     "Дата відправлення з порту (фактична)",
+     "Дата відправлення з порту"
+    ],
+    "rest_date": [
+     "Дата завершальної оплати (планова)",
+     "Дата оплати залишкових 20% (планова)",
+     "Дата оплати залишкових 20%"
+    ],
+    "rest_sum": [
+     "Залишок (3-тя частина)",
+     "Залишкова сума",
+     "Залишкова сума, $",
+     "Залишкова сума, євро"
+    ],
+    "rest_paid_date": [
+     "Дата залишкової оплати (фактична)",
+     "Дата залишкової оплати (фактчина)",
+     "Дата оплати залишкового"
+    ],
+    "arrived": "Прихід",
+    "share1": [
+     "1-ша частина авансу, %",
+     "1-ша частина авансу"
+    ],
+    "share2": [
+     "2-га частина авансу, %",
+     "2-га частина авансу"
+    ],
+    "share3": [
+     "3-тя частина авансу, %",
+     "3-тя частина авансу"
+    ],
+    "supplier": [
+     "Постачальник",
+     "Постачальник/ Виробник",
+     "Постачальник/Виробник"
+    ],
+    "port_days": [
+     "Оплата залишку від порту, днів"
+    ],
+    "uktzed": [
+     "УКТЗЕД код",
+     "УКТЗЕД"
+    ],
+    "order_id1": [
+     "Ідентифікатор замовлення 1 (внутрішній)"
+    ],
+    "order_id2": [
+     "Ідентифікатор замовлення 2 (від постачальника)"
+    ],
+    "unit": [
+     "Од. виміру",
+     "Кіл-ть по замовленню, од.виміру",
+     "Од.виміру"
+    ],
+    "currency": [
+     "Валюта"
+    ],
+    "poland_plan": [
+     "Планова дата доставки в Польщу"
+    ],
+    "poland_fact": [
+     "Фактична дата прибуття в Польщу"
+    ],
+    "eu_dispatch": [
+     "Фактична дата відправлення Європою"
+    ],
+    "terms_sp": [
+     "Умови доставки Постачальник - посередник (Польща)"
+    ],
+    "terms_uk": [
+     "Умови доставки посередник - компанія"
+    ]
+   },
+   "optional_fields": [
+    "name",
+    "balance",
+    "arrived",
+    "share1",
+    "share2",
+    "share3",
+    "supplier",
+    "port_date",
+    "port_days",
+    "uktzed",
+    "order_id1",
+    "order_id2",
+    "unit",
+    "currency",
+    "poland_plan",
+    "poland_fact",
+    "eu_dispatch",
+    "terms_sp",
+    "terms_uk"
+   ],
+   "empty_code_check_fields": [
+    "date_req",
+    "name",
+    "qty",
+    "total",
+    "adv1_date",
+    "adv2_date",
+    "qty_fact",
+    "port_date",
+    "rest_paid_date"
+   ]
+  }
+ },
+ "detect": {
+  "order": [
+   "zayavky",
+   "spysano",
+   "zalyshky",
+   "dovidnyk"
+  ],
+  "zayavky": [
+   "Дата заявки",
+   "Дата оплати авансу 20%",
+   "Дата оплати авансу 60%"
+  ],
+  "spysano": [
+   "Operation date"
+  ],
+  "zalyshky": [
+   "Balance at",
+   "Available balance"
+  ],
+  "dovidnyk": [
+   "Sales price",
+   "Sales price currency",
+   "Item name"
+  ]
+ },
+ "aliases": {
+  "_comment": "Що може бути в ЧУЖИХ клітинках (читання). Порівняння — без урахування регістру й зайвих пробілів.",
+  "unit_kg": [
+   "кг",
+   "kg",
+   ""
+  ],
+  "flag_false": [
+   "ні",
+   "нет",
+   "no",
+   "0",
+   "false"
+  ],
+  "match_mode": {
+   "name": [
+    "назва папки"
+   ],
+   "path": [
+    "повний шлях"
+   ]
+  },
+  "currency": {
+   "USD": [
+    "usd",
+    "$",
+    "долар",
+    "дол",
+    "дол.",
+    "us$",
+    "доларсша"
+   ],
+   "EUR": [
+    "eur",
+    "€",
+    "євро",
+    "евро",
+    "euro"
+   ],
+   "UAH": [
+    "uah",
+    "грн",
+    "грн.",
+    "гривня",
+    "гривні",
+    "₴",
+    "uah."
+   ]
+  },
+  "currency_title_contains": {
+   "EUR": [
+    "€",
+    "євро",
+    "евро"
+   ]
+  },
+  "currency_report_usd": [
+   "$",
+   "usd",
+   "долар"
+  ],
+  "route": {
+   "sea_if_contains": [
+    "мор"
+   ],
+   "ua": {
+    "contains": [
+     "україн"
+    ],
+    "equals": [
+     "ua",
+     "укр"
+    ]
+   },
+   "eu": {
+    "contains": [
+     "європ",
+     "europe"
+    ],
+    "equals": [
+     "eu",
+     "єс"
+    ]
+   }
+  },
+  "footer_row_patterns": [
+   "total\\s+rows\\s*:?\\s*(\\d+)"
+  ]
+ }
+}

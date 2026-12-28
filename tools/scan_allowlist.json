@@ -1,0 +1,4 @@
+{
+  "_comment": "Deferred terms: per-file caps. A cap may only be lowered, never raised, without review. Every term has a planned phase of removal (see the project plan). Regenerate with: python tools/scan_public.py --update-allowlist",
+  "deferred": {}
+}

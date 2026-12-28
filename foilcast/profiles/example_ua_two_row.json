@@ -1,0 +1,671 @@
+{
+ "_comment": "Узагальнений зразок профілю для експорту облікової системи з укр./рос. дворівневими заголовками та розширеним Excel-файлом заявок. Нейтральні назви (посередник, компанія, ERP); точний профіль конкретної установки тримайте приватно в <програма>/profiles/<id>.json (скопіюйте цей файл і змініть id). Раніше мав id «legacy_ua_1c» — старе значення в settings.json автоматично веде сюди, якщо приватного профілю з таким id немає.",
+ "id": "example_ua_two_row",
+ "title": "Example: accounting export with two-row UA/RU headers (generic sample)",
+ "format_version": 1,
+ "sources": {
+  "zalyshky": {
+   "label": "Залишки",
+   "sheet": "",
+   "header_row": 1,
+   "header_rows_count": 2,
+   "fields": {
+    "code": "Внутренний код ТМЦ",
+    "name": "Наименование",
+    "group": "Группа ТМЦ",
+    "date_move": "Дата последнего движения",
+    "date_in": "Дата последнего прихода",
+    "unit": "Ед.изм.",
+    "ost_qty": "Остаток на*|Кол-во",
+    "ost_price": "Остаток на*|Цена",
+    "ost_sum": "Остаток на*|Стоимость",
+    "res_qty": "Зарезервировано|Кол-во",
+    "res_sum": "Зарезервировано|Стоимость",
+    "free_qty": "Свободный остаток|Кол-во",
+    "free_sum": "Свободный остаток|Стоимость"
+   },
+   "optional_fields": [
+    "name",
+    "group"
+   ]
+  },
+  "spysano": {
+   "label": "Списано у виробництво",
+   "sheet": "",
+   "header_row": 5,
+   "header_rows_count": 1,
+   "fields": {
+    "code": "Внутренний код ТМЦ",
+    "date": "Дата операции",
+    "qty": "Кол-во",
+    "group": "Группа ТМЦ",
+    "name": "Объект учёта"
+   },
+   "optional_fields": [
+    "group",
+    "name"
+   ]
+  },
+  "dovidnyk": {
+   "label": "Довідник ТМЦ",
+   "sheet": "",
+   "header_row": 4,
+   "header_rows_count": 1,
+   "fields": {
+    "code": "Внутренний код ТМЦ",
+    "group": "Группа ТМЦ",
+    "name": "Наименование",
+    "price": "Цена продажная",
+    "currency": "Валюта продажной цены",
+    "days_in": "Дней с последнего прихода",
+    "days_move": "Дней с последнего движения"
+   },
+   "optional_fields": [
+    "group"
+   ]
+  },
+  "zayavky": {
+   "label": "Заявки та оплати",
+   "sheet": "",
+   "header_row": 2,
+   "header_rows_count": 1,
+   "required": false,
+   "fields": {
+    "code": "Внутренний код ТМЦ",
+    "date_req": "Дата заявки",
+    "name": [
+     "Наименование",
+     "Продукт, опис"
+    ],
+    "qty": [
+     "Кількість планова",
+     "Кількість, кг",
+     "Кіл-ть по замовленню, ПЛАНОВА"
+    ],
+    "balance": [
+     "Баланс",
+     "Баланс, $",
+     "Баланс, євро",
+     "Баланс (неоплачено)"
+    ],
+    "total": [
+     "Сума по замовленню",
+     "Загальна вартість, $",
+     "Загальна вартість, євро",
+     "Загальна вартість"
+    ],
+    "adv1": [
+     "1-ша частина",
+     "Аванс (20%)",
+     "Аванс (20%), $",
+     "Аванс (20%), євро"
+    ],
+    "adv1_date": [
+     "Дата оплати 1-ї частини (фактична)",
+     "Дата оплати авансу 20% (фактична)",
+     "Дата оплати авансу 20%"
+    ],
+    "prod_date": [
+     "Орієнтовна дата виготовлення",
+     "Планова дата виготовлення лаку",
+     "Планова дата виготовлення"
+    ],
+    "adv2_date": [
+     "Дата оплати 2-ї частини (фактична)",
+     "Дата оплати авансу 60% (фактична)",
+     "Дата оплати авансу 60%",
+     "Фактична дата оплати (після неї — «У дорозі»)",
+     "Фактична дата оплати, щоб виїхало від виробника"
+    ],
+    "adv2": [
+     "2-га частина",
+     "2-га частина авансу 60%",
+     "2-га частина авансу 60%, $",
+     "2-га частина авансу 60%, євро"
+    ],
+    "delivery_date": "Орієнтовна дата поставки",
+    "qty_fact": [
+     "Кількість фактична",
+     "Кількість фактична, кг",
+     "Кіл-ть по замовленню, ФАКТИЧНА"
+    ],
+    "port_date": [
+     "Дата відправлення з порту (фактична)",
+     "Дата відправлення з порту"
+    ],
+    "rest_date": [
+     "Дата завершальної оплати (планова)",
+     "Дата оплати залишкових 20% (планова)",
+     "Дата оплати залишкових 20%"
+    ],
+    "rest_sum": [
+     "Залишок (3-тя частина)",
+     "Залишкова сума",
+     "Залишкова сума, $",
+     "Залишкова сума, євро"
+    ],
+    "rest_paid_date": [
+     "Дата залишкової оплати (фактична)",
+     "Дата залишкової оплати (фактчина)",
+     "Дата оплати залишкового"
+    ],
+    "arrived": "Прихід",
+    "share1": [
+     "1-ша частина авансу, %",
+     "1-ша частина авансу"
+    ],
+    "share2": [
+     "2-га частина авансу, %",
+     "2-га частина авансу"
+    ],
+    "share3": [
+     "3-тя частина авансу, %",
+     "3-тя частина авансу"
+    ],
+    "supplier": [
+     "Постачальник",
+     "Постачальник/ Виробник",
+     "Постачальник/Виробник"
+    ],
+    "port_days": [
+     "Оплата залишку від порту, днів"
+    ],
+    "uktzed": [
+     "УКТЗЕД код",
+     "УКТЗЕД"
+    ],
+    "order_id1": [
+     "Ідентифікатор замовлення 1 (внутрішній)"
+    ],
+    "order_id2": [
+     "Ідентифікатор замовлення 2 (від постачальника)"
+    ],
+    "unit": [
+     "Од. виміру",
+     "Кіл-ть по замовленню, од.виміру",
+     "Од.виміру"
+    ],
+    "currency": [
+     "Валюта"
+    ],
+    "poland_plan": [
+     "Планова дата доставки в Польщу"
+    ],
+    "poland_fact": [
+     "Фактична дата прибуття в Польщу"
+    ],
+    "eu_dispatch": [
+     "Фактична дата відправлення Європою"
+    ],
+    "terms_sp": [
+     "Умови доставки Постачальник - посередник (Польща)"
+    ],
+    "terms_uk": [
+     "Умови доставки посередник - компанія"
+    ]
+   },
+   "optional_fields": [
+    "name",
+    "balance",
+    "arrived",
+    "share1",
+    "share2",
+    "share3",
+    "supplier",
+    "port_date",
+    "port_days",
+    "uktzed",
+    "order_id1",
+    "order_id2",
+    "unit",
+    "currency",
+    "poland_plan",
+    "poland_fact",
+    "eu_dispatch",
+    "terms_sp",
+    "terms_uk"
+   ],
+   "empty_code_check_fields": [
+    "date_req",
+    "name",
+    "qty",
+    "total",
+    "adv1_date",
+    "adv2_date",
+    "qty_fact",
+    "port_date",
+    "rest_paid_date"
+   ]
+  }
+ },
+ "detect": {
+  "_comment": "Ознаки ролі файла: якщо в перших рядках є будь-який із заголовків (рівність або початок) — файл має цю роль. Перевірка йде в порядку ключів; перед нею обов'язково є колонка коду з sources.dovidnyk.fields.code.",
+  "order": [
+   "zayavky",
+   "spysano",
+   "zalyshky",
+   "dovidnyk"
+  ],
+  "zayavky": [
+   "Дата заявки",
+   "Дата оплати авансу 20%",
+   "Дата оплати авансу 60%"
+  ],
+  "spysano": [
+   "Дата операции"
+  ],
+  "zalyshky": [
+   "Остаток на",
+   "Свободный остаток"
+  ],
+  "dovidnyk": [
+   "Цена продажная",
+   "Валюта продажной цены",
+   "Наименование"
+  ]
+ },
+ "aliases": {
+  "_comment": "Що може бути в ЧУЖИХ клітинках (читання). Порівняння — без урахування регістру й зайвих пробілів.",
+  "unit_kg": [
+   "кг",
+   "kg",
+   ""
+  ],
+  "flag_false": [
+   "ні",
+   "нет",
+   "no",
+   "0",
+   "false"
+  ],
+  "match_mode": {
+   "name": [
+    "назва папки"
+   ],
+   "path": [
+    "повний шлях"
+   ]
+  },
+  "currency": {
+   "USD": [
+    "usd",
+    "$",
+    "долар",
+    "дол",
+    "дол.",
+    "us$",
+    "доларсша"
+   ],
+   "EUR": [
+    "eur",
+    "€",
+    "євро",
+    "евро",
+    "euro"
+   ],
+   "UAH": [
+    "uah",
+    "грн",
+    "грн.",
+    "гривня",
+    "гривні",
+    "₴",
+    "uah."
+   ],
+   "CNY": [
+    "cny",
+    "rmb",
+    "元",
+    "人民币",
+    "yuan",
+    "renminbi"
+   ]
+  },
+  "currency_title_contains": {
+   "EUR": [
+    "€",
+    "євро",
+    "евро"
+   ]
+  },
+  "currency_report_usd": [
+   "$",
+   "usd",
+   "долар"
+  ],
+  "route": {
+   "sea_if_contains": [
+    "мор"
+   ],
+   "ua": {
+    "contains": [
+     "україн"
+    ],
+    "equals": [
+     "ua",
+     "укр"
+    ]
+   },
+   "eu": {
+    "contains": [
+     "європ",
+     "europe"
+    ],
+    "equals": [
+     "eu",
+     "єс"
+    ]
+   }
+  },
+  "footer_row_patterns": [
+   "всего\\s+строк\\s*:?\\s*(\\d+)"
+  ],
+  "units": {
+   "_comment": "Одиниці маси: множник до базової (кг). Невідома одиниця НЕ перетворюється (попередження UnitNotKg). «ton/tons» навмисно відсутні: коротка (US) і метрична тонна різні.",
+   "base": "kg",
+   "base_label": "кг",
+   "empty_means_base": true,
+   "units": {
+    "kg": {
+     "factor": 1,
+     "names": [
+      "кг",
+      "kg",
+      "kgs",
+      "kilogram",
+      "kilograms",
+      "килограмм",
+      "кілограм",
+      "公斤",
+      "千克"
+     ]
+    },
+    "t": {
+     "factor": 1000,
+     "names": [
+      "т",
+      "t",
+      "тн",
+      "тонна",
+      "тонни",
+      "тонн",
+      "tonne",
+      "tonnes",
+      "吨",
+      "公吨"
+     ]
+    },
+    "g": {
+     "factor": 0.001,
+     "names": [
+      "г",
+      "g",
+      "грам",
+      "gram",
+      "grams",
+      "克"
+     ]
+    },
+    "lb": {
+     "factor": 0.45359237,
+     "names": [
+      "lb",
+      "lbs",
+      "pound",
+      "pounds",
+      "磅"
+     ]
+    }
+   }
+  },
+  "null_values": [
+   "-",
+   "--",
+   "---",
+   "—",
+   "–",
+   "n/a",
+   "na",
+   "#n/a",
+   "null",
+   "none",
+   "nan",
+   "н/д",
+   "немає",
+   "нема",
+   "无",
+   "空",
+   "暂无",
+   "缺",
+   "无数据"
+  ]
+ },
+ "hierarchy": {
+  "separator": " - ",
+  "root": "Материалы - Папір - Фольга",
+  "max_depth": 7
+ },
+ "formats": {
+  "decimal": "auto",
+  "default_decimal": ",",
+  "date_order": "auto",
+  "default_date_order": "DMY"
+ },
+ "business": {
+  "_comment": "Бізнес-значення оригінальної установки (фаза 6): назви для токенів @@…@@ і налаштування, що вмикають посередника.",
+  "title": "Example: with an intermediary (neutral names)",
+  "names": {
+   "INT": "Intermediary",
+   "INT_UP": "INTERMEDIARY",
+   "INT_SUPPLIER": {
+    "uk": "Intermediary - виробник",
+    "en": "Intermediary - manufacturer",
+    "zh-CN": "Intermediary - 制造商"
+   },
+   "INT_PAIR": "COMPANY - Intermediary",
+   "INT_MARKUP": {
+    "uk": "Націнка (COMPANY - Intermediary)",
+    "en": "Markup (COMPANY - Intermediary)",
+    "zh-CN": "加价 (COMPANY - Intermediary)"
+   },
+   "INT_TOTAL": {
+    "uk": "Разом COMPANY → Intermediary",
+    "en": "Total COMPANY → Intermediary",
+    "zh-CN": "COMPANY → Intermediary 合计"
+   },
+   "INT_PAY_TOTAL": {
+    "uk": "Разом платимо Intermediary",
+    "en": "Total we pay Intermediary",
+    "zh-CN": "应付 Intermediary 合计"
+   },
+   "COMPANY": "КОМПАНІЯ",
+   "ERP": {
+    "uk": "ERP",
+    "en": "ERP system",
+    "zh-CN": "ERP system"
+   }
+  },
+  "settings": {
+   "markup": {
+    "enabled": true,
+    "default_pct": 5.0
+   },
+   "currencies": {
+    "supported": [
+     "USD",
+     "EUR",
+     "UAH"
+    ],
+    "symbols": {
+     "USD": "$",
+     "EUR": "€",
+     "UAH": "грн"
+    }
+   },
+   "exceptions_file": "templates/exceptions.xlsx",
+   "payment_summary": {
+    "enabled": true,
+    "stale_days": 7
+   },
+   "profiles": {
+    "lak": {
+     "title": "Лаки",
+     "file_suffix": "_Лаки",
+     "only_with_activity": true,
+     "sources": {
+      "zalyshky": {
+       "required": false
+      },
+      "spysano": {
+       "required": false
+      },
+      "zayavky": {
+       "required": true,
+       "optional_fields": [
+        "name",
+        "balance",
+        "arrived",
+        "share1",
+        "share2",
+        "share3",
+        "supplier",
+        "port_date",
+        "port_days",
+        "uktzed",
+        "order_id1",
+        "order_id2",
+        "unit",
+        "currency",
+        "poland_plan",
+        "poland_fact",
+        "eu_dispatch",
+        "terms_sp",
+        "terms_uk",
+        "adv1",
+        "adv1_date",
+        "adv2",
+        "delivery_date",
+        "qty_fact",
+        "rest_date",
+        "rest_sum",
+        "rest_paid_date"
+       ]
+      }
+     },
+     "lead_times": {
+      "production_days": 20
+     },
+     "report_date": {
+      "source": "system"
+     },
+     "purchase_forecast": {
+      "enabled": false,
+      "shares": [
+       0,
+       100,
+       0
+      ]
+     },
+     "zayavky": {
+      "currency_default": "EUR",
+      "route_default": "Європа",
+      "block_title": "Заявки та оплати (лаки)",
+      "containers": false
+     },
+     "apply_exclusions": false,
+     "group_root": "",
+     "layout_strict": true,
+     "layout_no_auto_calc": true,
+     "layout": [
+      {
+       "title": "",
+       "header": "merge",
+       "columns": [
+        {
+         "id": "group",
+         "width": 18.2
+        },
+        {
+         "id": "code",
+         "width": 11
+        },
+        {
+         "id": "name",
+         "width": 28
+        },
+        {
+         "id": "price",
+         "width": 12
+        },
+        {
+         "id": "currency",
+         "width": 9
+        }
+       ]
+      },
+      {
+       "title": "Заявки та оплати (лаки)",
+       "columns": [
+        {
+         "id": "z:date_req",
+         "width": 13
+        },
+        {
+         "id": "z:prod_date",
+         "width": 13,
+         "title": "Планова дата виготовлення"
+        }
+       ]
+      },
+      {
+       "title": "",
+       "header": "row2",
+       "columns": [
+        {
+         "id": "z:qty",
+         "width": 13
+        },
+        {
+         "id": "z:in_production",
+         "width": 13
+        },
+        {
+         "id": "z:supplier_stock",
+         "width": 15,
+         "title": "Склад постачальника (готове, неоплачене)"
+        },
+        {
+         "id": "z:in_transit_eu",
+         "width": 13
+        }
+       ]
+      },
+      {
+       "title": "План оплат",
+       "columns": [
+        {
+         "id": "z:total",
+         "width": 15
+        },
+        {
+         "id": "z:unpaid",
+         "width": 13
+        },
+        {
+         "id": "z:rest_date",
+         "width": 13
+        },
+        {
+         "id": "z:rest_sum",
+         "width": 15
+        }
+       ]
+      }
+     ],
+     "summary_keep_prod_date": true
+    }
+   }
+  }
+ },
+ "orders_workbook": "legacy"
+}

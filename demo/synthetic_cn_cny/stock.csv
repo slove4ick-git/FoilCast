@@ -1,0 +1,4 @@
+item_code,name,group_path,last_move_date,last_receipt_date,unit,qty,unit_price,amount,reserved_qty,reserved_amount,free_qty,free_amount,as_of,warehouse
+SYN-F09,SYNTHETIC aluminium foil 9 µm x 1000 mm,Foil,2026-11-20,2026-10-30,kg,1850.0,45.0,83250.0,0,0,1850.0,83250.0,2026-11-30,SYN main warehouse
+SYN-F12,SYNTHETIC aluminium foil 12 µm x 800 mm,Foil,2026-11-20,2026-10-30,kg,420.0,45.0,18900.0,0,0,420.0,18900.0,2026-11-30,SYN main warehouse
+SYN-F20,SYNTHETIC aluminium foil 20 µm x 600 mm,Foil,2026-11-20,2026-10-30,kg,2600.0,45.0,117000.0,0,0,2600.0,117000.0,2026-11-30,SYN main warehouse

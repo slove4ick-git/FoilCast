@@ -1,0 +1,45 @@
+# Python / build
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# User data and local state (never commit)
+/input/*
+!/input/README.txt
+/output/
+/logs/
+/tests/reference/
+reference_key_*.csv
+/venv_path.txt
+/profiles/
+/data/
+/ui_settings.json
+/*.xlsx
+/*.xls
+/*.xlsm
+*.log
+*.tmp
+~$*
+.foilcast-update-*
+/versions/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors
+.vscode/
+.idea/
+*.code-workspace
+
+# Private installation profiles / settings (never commit)
+PRIVATE_*
+*.private.json
+/update_keys.local.json

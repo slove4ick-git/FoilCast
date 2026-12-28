@@ -1,0 +1,47 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach real stock, consumption, supplier or price data.** Reproduce with `demo/` or a template with invented values.
+  - type: input
+    id: version
+    attributes:
+      label: FoilCast version
+      description: Window title or `FoilCast_DEBUG.exe --version`
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you run it
+      options: [Portable EXE (Windows), Source on Windows, Source on Linux/macOS, Command line]
+    validations:
+      required: true
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Report language
+      options: [uk, en, zh-CN]
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Which files (synthetic), which buttons or command
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The last lines of `logs/foilcast_<date>.log` (remove names, paths and amounts)
+      render: text

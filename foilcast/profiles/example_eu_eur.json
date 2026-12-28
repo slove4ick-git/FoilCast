@@ -1,0 +1,97 @@
+{
+ "_comment": "EXAMPLE business profile: a European supplier delivering by road, paid in EUR, no intermediary. Inherits the neutral input format (foilcast_native) and changes ONLY business rules — copy this file to <program>/profiles/ and edit it (docs/BUSINESS.md). Also shows: payment triggers, lead times by group / supplier, a second material measured in m².",
+ "id": "example_eu_eur",
+ "title": "Example: European supplier, EUR, 30/70, by road, no intermediary",
+ "format_version": 1,
+ "extends": "foilcast_native",
+ "business": {
+  "title": "European supplier (example)",
+  "intermediary": {
+   "enabled": false
+  },
+  "payment": {
+   "shares": [
+    30,
+    70,
+    0
+   ],
+   "parts": [
+    {
+     "type": "advance",
+     "trigger": {
+      "event": "order",
+      "days": 0
+     }
+    },
+    {
+     "type": "final",
+     "trigger": {
+      "event": "production",
+      "days": 5
+     }
+    }
+   ]
+  },
+  "currencies": {
+   "supported": [
+    "EUR",
+    "USD"
+   ],
+   "default": "EUR",
+   "fx_rates": {
+    "EUR": 1.0,
+    "USD": null
+   }
+  },
+  "lead_times": {
+   "production_days": 14,
+   "transit_days": 7,
+   "rest_days": 0,
+   "rest_after_port_days": 0,
+   "by_group": {
+    "Packaging": {
+     "production_days": 21
+    }
+   },
+   "by_supplier": {
+    "Fast Foil BV": {
+     "production_days": 7,
+     "transit_days": 3
+    }
+   }
+  },
+  "route": {
+   "default": "europe"
+  },
+  "materials": {
+   "film": {
+    "title": {
+     "uk": "Плівка",
+     "en": "Film",
+     "zh-CN": "薄膜"
+    },
+    "file_suffix": "_film",
+    "unit": {
+     "label": {
+      "uk": "м²",
+      "en": "m²",
+      "zh-CN": "平方米"
+     },
+     "aliases": [
+      "м2",
+      "м²",
+      "m2",
+      "m²",
+      "sqm"
+     ]
+    },
+    "consolidation": {
+     "enabled": true,
+     "thickness_regex": "(\\d+(?:[.,]\\d+)?)\\s*(?:мкм|µm|um|mic)",
+     "width_regex": "(\\d{2,4})\\s*(?:мм|mm)"
+    },
+    "containers": false
+   }
+  }
+ }
+}

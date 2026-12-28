@@ -1,0 +1,35 @@
+{
+ "_comment": "Plural forms by identifier: CLDR one / other.",
+ "plural.orders": {
+  "one": "{n} order",
+  "other": "{n} orders"
+ },
+ "plural.containers": {
+  "one": "{n} container",
+  "other": "{n} containers"
+ },
+ "plural.items": {
+  "one": "{n} item",
+  "other": "{n} items"
+ },
+ "plural.days": {
+  "one": "{n} day",
+  "other": "{n} days"
+ },
+ "plural.months": {
+  "one": "{n} month",
+  "other": "{n} months"
+ },
+ "plural.rows": {
+  "one": "{n} row",
+  "other": "{n} rows"
+ },
+ "plural.remarks": {
+  "one": "{n} remark",
+  "other": "{n} remarks"
+ },
+ "plural.batches": {
+  "one": "{n} batch",
+  "other": "{n} batches"
+ }
+}

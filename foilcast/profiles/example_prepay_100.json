@@ -1,0 +1,48 @@
+{
+ "_comment": "EXAMPLE business profile: 100 % prepayment at order, EUR, by road, no intermediary (docs/BUSINESS.md).",
+ "id": "example_prepay_100",
+ "title": "Example: 100 % prepayment, EUR, by road",
+ "format_version": 1,
+ "extends": "foilcast_native",
+ "business": {
+  "title": "100 % prepayment (example)",
+  "intermediary": {
+   "enabled": false
+  },
+  "payment": {
+   "shares": [
+    100,
+    0,
+    0
+   ],
+   "parts": [
+    {
+     "type": "advance",
+     "title": {
+      "uk": "Передоплата",
+      "en": "Prepayment",
+      "zh-CN": "预付全款"
+     },
+     "trigger": {
+      "event": "order",
+      "days": 0
+     }
+    }
+   ]
+  },
+  "currencies": {
+   "supported": [
+    "EUR",
+    "USD"
+   ],
+   "default": "EUR"
+  },
+  "lead_times": {
+   "production_days": 10,
+   "transit_days": 5
+  },
+  "route": {
+   "default": "europe"
+  }
+ }
+}

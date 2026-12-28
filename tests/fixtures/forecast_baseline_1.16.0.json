@@ -1,0 +1,1158 @@
+{
+ "short_3m": {
+  "avg_months": [
+   "Серпень 2026",
+   "Вересень 2026",
+   "Жовтень 2026"
+  ],
+  "horizon": [
+   "Листопад 2026",
+   "Грудень 2026",
+   "Січень 2027",
+   "Лютий 2027",
+   "Березень 2027",
+   "Квітень 2027"
+  ],
+  "rows": [
+   {
+    "arrival": "2027-03-03",
+    "avg": 300.0,
+    "code": 93001,
+    "incoming": 0,
+    "late": true,
+    "level_before": 100,
+    "month": "Листопад 2026",
+    "need_date": "2026-11-13",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 380,
+    "seasonal": false,
+    "stock": 100
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 300.0,
+    "code": 93001,
+    "incoming": 0,
+    "late": true,
+    "level_before": 300.0,
+    "month": "Грудень 2026",
+    "need_date": "2026-12-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 300,
+    "seasonal": false,
+    "stock": 100
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 300.0,
+    "code": 93001,
+    "incoming": 0,
+    "late": true,
+    "level_before": 300.0,
+    "month": "Січень 2027",
+    "need_date": "2027-01-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 300,
+    "seasonal": false,
+    "stock": 100
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 300.0,
+    "code": 93001,
+    "incoming": 0,
+    "late": true,
+    "level_before": 300.0,
+    "month": "Лютий 2027",
+    "need_date": "2027-02-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 300,
+    "seasonal": false,
+    "stock": 100
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 300.0,
+    "code": 93001,
+    "incoming": 0,
+    "late": true,
+    "level_before": 300.0,
+    "month": "Березень 2027",
+    "need_date": "2027-03-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 300,
+    "seasonal": false,
+    "stock": 100
+   },
+   {
+    "arrival": "2027-04-01",
+    "avg": 300.0,
+    "code": 93001,
+    "incoming": 0,
+    "late": false,
+    "level_before": 300.0,
+    "month": "Квітень 2027",
+    "need_date": "2027-04-01",
+    "order_date": "2026-12-12",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-12-12",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-31",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-04-01",
+      null
+     ]
+    ],
+    "qty": 300,
+    "seasonal": false,
+    "stock": 100
+   }
+  ],
+  "seasonality": {
+   "active": false,
+   "codes": 0,
+   "enabled": true,
+   "history": 3,
+   "min_months": 12
+  },
+  "traj": {
+   "93001": {
+    "avg": 300.0,
+    "deficit": true,
+    "rows": [
+     {
+      "arrivals": 0,
+      "consumption": 180.0,
+      "end_no": -80.0,
+      "end_with": 300.0,
+      "month": "Листопад 2026",
+      "new": 380,
+      "safety": 300.0,
+      "start": 100
+     },
+     {
+      "arrivals": 0,
+      "consumption": 300.0,
+      "end_no": -380.0,
+      "end_with": 300.0,
+      "month": "Грудень 2026",
+      "new": 300,
+      "safety": 300.0,
+      "start": 300.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 300.0,
+      "end_no": -680.0,
+      "end_with": 300.0,
+      "month": "Січень 2027",
+      "new": 300,
+      "safety": 300.0,
+      "start": 300.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 300.0,
+      "end_no": -980.0,
+      "end_with": 300.0,
+      "month": "Лютий 2027",
+      "new": 300,
+      "safety": 300.0,
+      "start": 300.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 300.0,
+      "end_no": -1280.0,
+      "end_with": 300.0,
+      "month": "Березень 2027",
+      "new": 300,
+      "safety": 300.0,
+      "start": 300.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 300.0,
+      "end_no": -1580.0,
+      "end_with": 300.0,
+      "month": "Квітень 2027",
+      "new": 300,
+      "safety": 300.0,
+      "start": 300.0
+     }
+    ]
+   },
+   "93002": {
+    "avg": 40.0,
+    "deficit": false,
+    "rows": [
+     {
+      "arrivals": 0,
+      "consumption": 24.0,
+      "end_no": 4976.0,
+      "end_with": 4976.0,
+      "month": "Листопад 2026",
+      "new": 0,
+      "safety": 40.0,
+      "start": 5000
+     },
+     {
+      "arrivals": 0,
+      "consumption": 40.0,
+      "end_no": 4936.0,
+      "end_with": 4936.0,
+      "month": "Грудень 2026",
+      "new": 0,
+      "safety": 40.0,
+      "start": 4976.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 40.0,
+      "end_no": 4896.0,
+      "end_with": 4896.0,
+      "month": "Січень 2027",
+      "new": 0,
+      "safety": 40.0,
+      "start": 4936.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 40.0,
+      "end_no": 4856.0,
+      "end_with": 4856.0,
+      "month": "Лютий 2027",
+      "new": 0,
+      "safety": 40.0,
+      "start": 4896.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 40.0,
+      "end_no": 4816.0,
+      "end_with": 4816.0,
+      "month": "Березень 2027",
+      "new": 0,
+      "safety": 40.0,
+      "start": 4856.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 40.0,
+      "end_no": 4776.0,
+      "end_with": 4776.0,
+      "month": "Квітень 2027",
+      "new": 0,
+      "safety": 40.0,
+      "start": 4816.0
+     }
+    ]
+   }
+  }
+ },
+ "season_14m": {
+  "avg_months": [
+   "Серпень 2026",
+   "Вересень 2026",
+   "Жовтень 2026"
+  ],
+  "horizon": [
+   "Листопад 2026",
+   "Грудень 2026",
+   "Січень 2027",
+   "Лютий 2027",
+   "Березень 2027",
+   "Квітень 2027"
+  ],
+  "rows": [
+   {
+    "arrival": "2027-03-03",
+    "avg": 400.0,
+    "code": 93003,
+    "incoming": 0,
+    "late": true,
+    "level_before": 100,
+    "month": "Листопад 2026",
+    "need_date": "2026-11-13",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 541,
+    "seasonal": true,
+    "stock": 100
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 800.0,
+    "code": 93003,
+    "incoming": 0,
+    "late": true,
+    "level_before": 401.0,
+    "month": "Грудень 2026",
+    "need_date": "2026-12-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 1200,
+    "seasonal": true,
+    "stock": 100
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 400.0,
+    "code": 93003,
+    "incoming": 0,
+    "late": true,
+    "level_before": 401.0,
+    "month": "Лютий 2027",
+    "need_date": "2027-02-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 400,
+    "seasonal": true,
+    "stock": 100
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 400.0,
+    "code": 93003,
+    "incoming": 0,
+    "late": true,
+    "level_before": 401.0,
+    "month": "Березень 2027",
+    "need_date": "2027-03-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 400,
+    "seasonal": true,
+    "stock": 100
+   },
+   {
+    "arrival": "2027-04-01",
+    "avg": 400.0,
+    "code": 93003,
+    "incoming": 0,
+    "late": false,
+    "level_before": 401.0,
+    "month": "Квітень 2027",
+    "need_date": "2027-04-01",
+    "order_date": "2026-12-12",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-12-12",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-31",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-04-01",
+      null
+     ]
+    ],
+    "qty": 400,
+    "seasonal": true,
+    "stock": 100
+   }
+  ],
+  "seasonality": {
+   "active": true,
+   "codes": 2,
+   "enabled": true,
+   "history": 14,
+   "min_months": 12
+  },
+  "traj": {
+   "93003": {
+    "avg": 428.571429,
+    "deficit": true,
+    "rows": [
+     {
+      "arrivals": 0,
+      "consumption": 240.0,
+      "end_no": -140.0,
+      "end_with": 401.0,
+      "month": "Листопад 2026",
+      "new": 541,
+      "safety": 400.0,
+      "start": 100
+     },
+     {
+      "arrivals": 0,
+      "consumption": 800.0,
+      "end_no": -940.0,
+      "end_with": 801.0,
+      "month": "Грудень 2026",
+      "new": 1200,
+      "safety": 800.0,
+      "start": 401.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 400.0,
+      "end_no": -1340.0,
+      "end_with": 401.0,
+      "month": "Січень 2027",
+      "new": 0,
+      "safety": 400.0,
+      "start": 801.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 400.0,
+      "end_no": -1740.0,
+      "end_with": 401.0,
+      "month": "Лютий 2027",
+      "new": 400,
+      "safety": 400.0,
+      "start": 401.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 400.0,
+      "end_no": -2140.0,
+      "end_with": 401.0,
+      "month": "Березень 2027",
+      "new": 400,
+      "safety": 400.0,
+      "start": 401.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 400.0,
+      "end_no": -2540.0,
+      "end_with": 401.0,
+      "month": "Квітень 2027",
+      "new": 400,
+      "safety": 400.0,
+      "start": 401.0
+     }
+    ]
+   },
+   "93004": {
+    "avg": 200.0,
+    "deficit": false,
+    "rows": [
+     {
+      "arrivals": 0,
+      "consumption": 120.0,
+      "end_no": 2880.0,
+      "end_with": 2880.0,
+      "month": "Листопад 2026",
+      "new": 0,
+      "safety": 200.0,
+      "start": 3000
+     },
+     {
+      "arrivals": 0,
+      "consumption": 200.0,
+      "end_no": 2680.0,
+      "end_with": 2680.0,
+      "month": "Грудень 2026",
+      "new": 0,
+      "safety": 200.0,
+      "start": 2880.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 200.0,
+      "end_no": 2480.0,
+      "end_with": 2480.0,
+      "month": "Січень 2027",
+      "new": 0,
+      "safety": 200.0,
+      "start": 2680.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 200.0,
+      "end_no": 2280.0,
+      "end_with": 2280.0,
+      "month": "Лютий 2027",
+      "new": 0,
+      "safety": 200.0,
+      "start": 2480.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 200.0,
+      "end_no": 2080.0,
+      "end_with": 2080.0,
+      "month": "Березень 2027",
+      "new": 0,
+      "safety": 200.0,
+      "start": 2280.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 200.0,
+      "end_no": 1880.0,
+      "end_with": 1880.0,
+      "month": "Квітень 2027",
+      "new": 0,
+      "safety": 200.0,
+      "start": 2080.0
+     }
+    ]
+   }
+  }
+ },
+ "season_26m": {
+  "avg_months": [
+   "Серпень 2026",
+   "Вересень 2026",
+   "Жовтень 2026"
+  ],
+  "horizon": [
+   "Листопад 2026",
+   "Грудень 2026",
+   "Січень 2027",
+   "Лютий 2027",
+   "Березень 2027",
+   "Квітень 2027"
+  ],
+  "rows": [
+   {
+    "arrival": "2027-03-03",
+    "avg": 300.0,
+    "code": 93005,
+    "incoming": 0,
+    "late": true,
+    "level_before": 200,
+    "month": "Листопад 2026",
+    "need_date": "2026-11-13",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 280,
+    "seasonal": true,
+    "stock": 200
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 900.0,
+    "code": 93005,
+    "incoming": 0,
+    "late": true,
+    "level_before": 300.0,
+    "month": "Грудень 2026",
+    "need_date": "2026-12-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 1500,
+    "seasonal": true,
+    "stock": 200
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 600.0,
+    "code": 93005,
+    "incoming": 0,
+    "late": true,
+    "level_before": 900.0,
+    "month": "Січень 2027",
+    "need_date": "2027-01-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 300,
+    "seasonal": true,
+    "stock": 200
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 300.0,
+    "code": 93005,
+    "incoming": 0,
+    "late": true,
+    "level_before": 300.0,
+    "month": "Березень 2027",
+    "need_date": "2027-03-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 300,
+    "seasonal": true,
+    "stock": 200
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 51.282,
+    "code": 93006,
+    "incoming": 0,
+    "late": true,
+    "level_before": 0,
+    "month": "Листопад 2026",
+    "need_date": "2026-11-13",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 83,
+    "seasonal": true,
+    "stock": 0
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 51.282,
+    "code": 93006,
+    "incoming": 0,
+    "late": true,
+    "level_before": 52.231,
+    "month": "Грудень 2026",
+    "need_date": "2026-12-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 51,
+    "seasonal": true,
+    "stock": 0
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 51.282,
+    "code": 93006,
+    "incoming": 0,
+    "late": true,
+    "level_before": 51.949,
+    "month": "Січень 2027",
+    "need_date": "2027-01-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 51,
+    "seasonal": true,
+    "stock": 0
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 51.282,
+    "code": 93006,
+    "incoming": 0,
+    "late": true,
+    "level_before": 51.667,
+    "month": "Лютий 2027",
+    "need_date": "2027-02-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 51,
+    "seasonal": true,
+    "stock": 0
+   },
+   {
+    "arrival": "2027-03-03",
+    "avg": 51.282,
+    "code": 93006,
+    "incoming": 0,
+    "late": true,
+    "level_before": 51.385,
+    "month": "Березень 2027",
+    "need_date": "2027-03-01",
+    "order_date": "2026-11-13",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-11-13",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-02",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-03-03",
+      null
+     ]
+    ],
+    "qty": 52,
+    "seasonal": true,
+    "stock": 0
+   },
+   {
+    "arrival": "2027-04-01",
+    "avg": 300.0,
+    "code": 93005,
+    "incoming": 0,
+    "late": false,
+    "level_before": 300.0,
+    "month": "Квітень 2027",
+    "need_date": "2027-04-01",
+    "order_date": "2026-12-12",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-12-12",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-31",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-04-01",
+      null
+     ]
+    ],
+    "qty": 300,
+    "seasonal": true,
+    "stock": 200
+   },
+   {
+    "arrival": "2027-04-01",
+    "avg": 51.282,
+    "code": 93006,
+    "incoming": 0,
+    "late": false,
+    "level_before": 52.103,
+    "month": "Квітень 2027",
+    "need_date": "2027-04-01",
+    "order_date": "2026-12-12",
+    "p": [
+     [
+      "Аванс 20%",
+      "2026-12-12",
+      null
+     ],
+     [
+      "Аванс 60%",
+      "2027-01-31",
+      null
+     ],
+     [
+      "Залишок 20%",
+      "2027-04-01",
+      null
+     ]
+    ],
+    "qty": 51,
+    "seasonal": true,
+    "stock": 0
+   }
+  ],
+  "seasonality": {
+   "active": true,
+   "codes": 2,
+   "enabled": true,
+   "history": 26,
+   "min_months": 12
+  },
+  "traj": {
+   "93005": {
+    "avg": 369.230769,
+    "deficit": true,
+    "rows": [
+     {
+      "arrivals": 0,
+      "consumption": 180.0,
+      "end_no": 20.0,
+      "end_with": 300.0,
+      "month": "Листопад 2026",
+      "new": 280,
+      "safety": 300.0,
+      "start": 200
+     },
+     {
+      "arrivals": 0,
+      "consumption": 900.0,
+      "end_no": -880.0,
+      "end_with": 900.0,
+      "month": "Грудень 2026",
+      "new": 1500,
+      "safety": 900.0,
+      "start": 300.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 600.0,
+      "end_no": -1480.0,
+      "end_with": 600.0,
+      "month": "Січень 2027",
+      "new": 300,
+      "safety": 600.0,
+      "start": 900.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 300.0,
+      "end_no": -1780.0,
+      "end_with": 300.0,
+      "month": "Лютий 2027",
+      "new": 0,
+      "safety": 300.0,
+      "start": 600.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 300.0,
+      "end_no": -2080.0,
+      "end_with": 300.0,
+      "month": "Березень 2027",
+      "new": 300,
+      "safety": 300.0,
+      "start": 300.0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 300.0,
+      "end_no": -2380.0,
+      "end_with": 300.0,
+      "month": "Квітень 2027",
+      "new": 300,
+      "safety": 300.0,
+      "start": 300.0
+     }
+    ]
+   },
+   "93006": {
+    "avg": 256.410256,
+    "deficit": true,
+    "rows": [
+     {
+      "arrivals": 0,
+      "consumption": 30.769,
+      "end_no": -30.769,
+      "end_with": 52.231,
+      "month": "Листопад 2026",
+      "new": 83,
+      "safety": 51.282,
+      "start": 0
+     },
+     {
+      "arrivals": 0,
+      "consumption": 51.282,
+      "end_no": -82.051,
+      "end_with": 51.949,
+      "month": "Грудень 2026",
+      "new": 51,
+      "safety": 51.282,
+      "start": 52.231
+     },
+     {
+      "arrivals": 0,
+      "consumption": 51.282,
+      "end_no": -133.333,
+      "end_with": 51.667,
+      "month": "Січень 2027",
+      "new": 51,
+      "safety": 51.282,
+      "start": 51.949
+     },
+     {
+      "arrivals": 0,
+      "consumption": 51.282,
+      "end_no": -184.615,
+      "end_with": 51.385,
+      "month": "Лютий 2027",
+      "new": 51,
+      "safety": 51.282,
+      "start": 51.667
+     },
+     {
+      "arrivals": 0,
+      "consumption": 51.282,
+      "end_no": -235.897,
+      "end_with": 52.103,
+      "month": "Березень 2027",
+      "new": 52,
+      "safety": 51.282,
+      "start": 51.385
+     },
+     {
+      "arrivals": 0,
+      "consumption": 51.282,
+      "end_no": -287.179,
+      "end_with": 51.821,
+      "month": "Квітень 2027",
+      "new": 51,
+      "safety": 51.282,
+      "start": 52.103
+     }
+    ]
+   }
+  }
+ }
+}

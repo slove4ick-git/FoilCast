@@ -1,0 +1,13 @@
+{
+ "g1_synth_foil": "042442b0c383552dc5ef379e7b776cb333211a2dc8a4ed13417808320af2f435",
+ "g1b_synth_active": "3fe3707e0efd5c2ecb9590a43eded370014d58950c7f051d92417f60c82dd25a",
+ "g1c_synth_values": "9bdef95ee14b0c32c3e3165b1a542756350aac8e290f76f1a0b1ee2e39c1c6bd",
+ "g2_synth_forecast": "68deaa7a45672345ee478194e20621cede28272aac4e20668cb44b928c472b56",
+ "g3_foil_selfcheck": "ffdbe393f789d2f6a865b9b2ac673bdf86886fb1473617328a9fe8cfdc264a7b",
+ "g3_lak_selfcheck": "2db3ef56cbbf918399ed0d54daec567fa8e61d1d2535377b178a14bbad397d55",
+ "g3_payplan_summary": "47566e85b4fdc55d53d7880f3a3e98de3bdfd6d25f3d7ba30f7a6a326d47e796",
+ "g4_blank_zayavky_foil": "3e760dfc6558413d66c30cb7f5c6b0dab05de50f0e23057a7ee1a12f4216f640",
+ "g4_blank_zayavky_lak": "34830ef6f2964f1c1b7ec0da44e80b003fd069663d662b3d3f2629c655e8eac4",
+ "g5_exceptions_template": "cade0f28e5455b327d9000c4187a189d3d1b11e24ba7557e23c2f8d92c6304de",
+ "g6_settings": "a4c3df1f6401d9e6cdceb5acd94e9fb17b5339a79ea171a69c34975ad021486c"
+}

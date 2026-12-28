@@ -1,0 +1,4 @@
+item_code,request_date,name,qty_planned,qty_actual,total_amount,currency,unit,supplier,adv1_paid_date,adv2_paid_date,production_date
+SYN-F12,2026-11-20,SYNTHETIC aluminium foil 12 µm x 800 mm,2000.0,,90000.0,CNY,kg,SYN Foil Factory (China),,,
+SYN-F09,2026-10-05,SYNTHETIC aluminium foil 9 µm x 1000 mm,1500.0,,67500.0,CNY,kg,SYN Foil Factory (China),2026-10-07,,2026-12-10
+SYN-F20,2026-09-01,SYNTHETIC aluminium foil 20 µm x 600 mm,800.0,800.0,36000.0,CNY,kg,SYN Foil Factory (China),2026-09-03,2026-10-20,2026-10-15
