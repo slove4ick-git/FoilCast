@@ -69,5 +69,5 @@ language. In the data-entry window every table has its own **Export…** and **I
 * The Chinese texts (program, report, templates) are a first draft that no native speaker has reviewed (`docs/GLOSSARY.md`,
   `foilcast/locales/GLOSSARY.md`). Column headers of the original system's input files stay Ukrainian.
 * Container cost allocation and the *Suppliers* sheet exist only in the Excel orders workbook of the original system.
-* Currencies other than USD, EUR, UAH are reported as unsupported (phase 6).
+* Currency support is defined by the active profile. Unsupported currencies are reported and not counted; amounts in different currencies are never added and are not converted automatically (`BUSINESS.md`).
 * The window layouts were checked automatically on Linux (offscreen); the check on Windows is yours — see `docs/NOVICE_TEST.md`.
