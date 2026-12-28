@@ -5,26 +5,31 @@
 > 本中文说明为草稿，需母语者审校。
 
 FoilCast 将四张表——**库存**、**消耗（领用出库）**、**物料目录**以及（可选）**供应商订单**——整合为一份计划报告：
-库存还能用多少天、何时采购什么、哪些供应商付款即将到期。在 Windows 电脑上离线运行，无需 Excel、服务器或云服务。
+库存还能用多少天、何时采购什么、哪些供应商付款即将到期。报告在 Windows 本机处理，无需 Excel 或服务器。默认在后台
+检查公开的 GitHub 更新；不会上传用户文件或报告。
 
 **适用对象：** 从交货期较长（生产 + 海运/陆运）、分期付款（预付款 / 尾款）的供应商处采购铝箔、薄膜、纸张等材料的
 企业中的采购、计划和财务人员。
 
-> **状态：0.1.0，首个公开版本。** 使用结果前请与您自己的数据核对。
+> **状态：0.1.0 候选版本；尚未在 GitHub 发布。** 使用结果前请与您自己的数据核对。
 
 ![报告概览（合成数据）](docs/img/report_zh-CN.png)
 
-## 快速开始（3 步）
+## 快速开始
 
-1. 从发布页面下载 `FoilCast-0.1.0-windows-portable.zip`，校验（见“校验下载”）后解压到有写入权限的任意文件夹。
-2. 运行 `FoilCast.exe`，在 **语言** 菜单中选择语言（界面语言与报告语言可以不同）。
-3. 将四个文件拖入窗口（或 **数据 ▸ 下载模板…**，填写后拖回），点击 **生成报告**。
-   报告为 `output\result_<日期>.xlsx`，旁边有 `result_<日期>.html`（任意浏览器）和 CSV 文件。
+0.1.0 的 Windows 便携 ZIP 尚未发布，因此目前无法下载。现在如需试用 FoilCast，请按下方说明从源代码运行。
+发布版本后，可从 GitHub Releases 下载并校验便携 ZIP。
 
 没有自己的数据？`demo/` 文件夹中有**合成**示例（铝箔，CNY 和 EUR），见 `demo/*/README.md`。
 
 从源代码运行（Windows 或 Linux，Python 3.12/3.13）：`pip install -r requirements.txt`，然后 `python run_foilcast.py`
-（窗口，需要 PySide6）或 `python run_foilcast.py --cli …`（命令见[英文 README](README.md#quick-start-3-actions)）。
+（窗口，需要 PySide6）或 `python run_foilcast.py --cli …`（命令见[英文 README](README.md#quick-start)）。
+
+## 视频教程
+
+- [简体中文: 视频教程](https://www.youtube.com/playlist?list=PLd5uvEow9FqA)
+- [English: Video tutorials](https://www.youtube.com/playlist?list=PLYvrPc1MUn4A)
+- [Українська: Відеоуроки](https://www.youtube.com/playlist?list=PLM0yZ0wYSu0o)
 
 ## 输入数据
 
@@ -65,7 +70,8 @@ FoilCast 将四张表——**库存**、**消耗（领用出库）**、**物料�
 ## 常见问题
 
 **需要 Excel 吗？** 不需要。`.xlsx` 可用 Excel 或 LibreOffice 打开，`.html` 可用任意浏览器打开。
-**会发送数据吗？** 不会，离线运行。更新检查默认关闭。
+**会发送数据吗？** 不会上传用户文件或报告。默认会在后台不使用令牌检查 GitHub 发布信息，也可在设置中关闭
+（`docs/UPDATES.md`）。
 **汇率？** 在设置中手动输入，不会下载任何内容。不同币种的金额不会被静默相加。
 **提示“输入文件日期不一致”？** 文件是在不同日期导出的，请按同一日期重新导出。
 **只能用于铝箔吗？** 不是——任何材料均可，在配置中设置单位和名称（`business.materials`）。
@@ -73,18 +79,20 @@ FoilCast 将四张表——**库存**、**消耗（领用出库）**、**物料�
 
 ## 已知限制
 
-- 窗口（GUI）和便携版由人工在 Windows 上测试；自动测试在无显示器的 Linux 上运行。
+- CI 会构建 Windows 便携包并检查其结构和控制台版本，但尚未由人工在 Windows 上测试。GUI 自动测试仅在 Linux offscreen 环境运行；
+  Windows GUI 行为尚未验证。
 - 未测试 WPS Office。在 LibreOffice 中，折叠批次行的物料合计在展开前可能偏小。
 - 中文文本为草稿，等待母语者审校（`tools/zh_review.py`）。
 - 使用中性配置时，报告中部分技术列标题（如 `days_since_receipt`）显示为字段名。
 - “概览”中的“在途”卡片总是列出海运 / 中转 / 欧洲阶段，即使路线没有中转。
 - 扩展订单工作簿（集装箱）仅有乌克兰语版本；CSV/JSON 订单只包含批次数据。
-- 更新：在发布者添加签名密钥之前，程序不接受任何更新（`docs/UPDATES.md`）。
+- 更新默认在后台检查；安装必须通过受信任的 Ed25519 签名验证、SHA-256 校验并经用户确认。网络或发布版本不可用时，
+  程序不会提示“版本已是最新”（`docs/UPDATES.md`）。
 
 ## 校验下载
 
-每个版本都附有 `SHA256SUMS` 和 `SHA256SUMS.sig`（Ed25519）：Windows 上用 `certutil -hashfile 文件 SHA256`，其他系统用
-`sha256sum -c SHA256SUMS`；签名用 `python tools/verify_release.py --dir <文件夹>` 校验。
+已发布的签名版本包含 `SHA256SUMS` 和 `SHA256SUMS.sig`（Ed25519）：Windows 上用 `certutil -hashfile 文件 SHA256`，
+其他系统用 `sha256sum -c SHA256SUMS`；签名用 `python tools/verify_release.py --dir <文件夹>` 校验。
 
 
 ## 支持
