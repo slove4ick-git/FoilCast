@@ -9,7 +9,7 @@
 | Report | XLSX + self-contained HTML + CSV; LibreOffice checked automatically; **WPS not checked** |
 | Languages | uk, en complete; **zh-CN is a draft awaiting native-speaker review** |
 | Business rules | profiles (`docs/BUSINESS.md`); examples `example_cn_cny_sea`, `example_eu_eur`, `example_lc_usd`, `example_prepay_100` |
-| Updates | off by default; folder / GitHub with Ed25519-signed manifests; **no trusted key in the build until the publisher adds one** |
+| Updates | GitHub check enabled by default; `off` / folder are available; Ed25519-signed manifests; no update is installed without confirmation |
 | Input profiles | public: `foilcast_native`, `example_ua_two_row` (generalised, neutral names); exact installation profile is private (`<program>/profiles/`), see `docs/PROFILES.md` |
 | Support | `SUPPORT.md`: Issues / Discussions, uk / en, no SLA; decisions in `docs/DECISIONS.md` |
 | Release / GitHub | `09_make_release.bat` (key → build → signed release), `tools/setup_github.ps1` (repository, Discussions, branch protection) |
