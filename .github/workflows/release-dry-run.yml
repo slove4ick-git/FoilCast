@@ -98,7 +98,7 @@ jobs:
             (($sumLines -join "`n") + "`n"),
             [System.Text.Encoding]::ASCII
           )
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: FoilCast-unsigned-release-dry-run-${{ github.sha }}
           path: |
