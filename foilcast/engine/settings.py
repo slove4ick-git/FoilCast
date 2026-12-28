@@ -342,10 +342,10 @@ DEFAULTS = {
     "subtotals": "formulas",
     # 0.8.0 (фаза 7): копії звіту без Excel поруч із книгою — <result>.html (один файл, фільтри й сортування) і <result>_csv/*.csv
     "exports": {"html": True, "csv": True, "csv_delimiter": ";"},
-    # 0.9.0 (фаза 8): оновлення програми. mode: off (типово) | folder (локальна/мережева папка-дзеркало) | github
-    # (публічний репозиторій «власник/назва», releases/latest без токена). Адрес у коді немає; ключі підпису —
-    # лише foilcast/update_keys.json у збірці (не тут). auto_check — фонова перевірка при запуску і кожні 4 год.
-    "update": {"mode": "off", "folder_path": "", "github_repo": "", "auto_check": True},
+    # 0.9.0 (фаза 8): github (типово), off або folder; GitHub перевіряється без токена у фоновому режимі.
+    # Єдине типове значення github_repo задається тут; GUI й updater читають налаштування.
+    # Ключі підпису — лише foilcast/update_keys.json у збірці. auto_check — при запуску і кожні 4 год.
+    "update": {"mode": "github", "folder_path": "", "github_repo": "slove4ick-git/FoilCast", "auto_check": True},
     "months_continuous": True,
     "month_names": [
         "Січень",

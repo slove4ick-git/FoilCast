@@ -60,10 +60,12 @@ class FakeGithub:
         self.redirect_host, self.fail_after = redirect_host, fail_package_after
         self.latest_status, self.extra = latest_status, release_extra or {}
         self.calls = []
+        self.headers = []
 
     def __call__(self, req, timeout=None):
         url = req.full_url
         self.calls.append(url)
+        self.headers.append({key.lower(): value for key, value in req.header_items()})
         if url.endswith("/releases/latest"):
             if self.latest_status:
                 code, hdrs = self.latest_status
@@ -124,11 +126,17 @@ class SignedUpdateTests(unittest.TestCase):
         self.assertEqual(VERSION, HISTORY[0][0])
         self.assertTrue(release_summary(VERSION))
 
-    def test_no_update_address_is_hard_coded(self):
+    def test_default_update_source_uses_public_github(self):
         from foilcast.engine.settings import DEFAULTS
-        self.assertEqual(DEFAULTS["update"]["mode"], "off")
-        self.assertEqual(DEFAULTS["update"]["folder_path"], "")
-        self.assertEqual(DEFAULTS["update"]["github_repo"], "")
+        self.assertEqual(DEFAULTS["update"], {
+            "mode": "github",
+            "folder_path": "",
+            "github_repo": "slove4ick-git/FoilCast",
+            "auto_check": True,
+        })
+        source = U.source_from_settings(DEFAULTS, urlopen=lambda *_a, **_kw: self.fail("unexpected network request"))
+        self.assertIsInstance(source, U.GithubSource)
+        self.assertEqual(source.repo, "slove4ick-git/FoilCast")
         self.assertIsNone(U.source_from_settings({}))
         self.assertIsNone(U.check("0.0.1", None)["update"])
         for rel in ("foilcast/engine/updates.py", "foilcast/updater.py", "foilcast/gui/main_window.py"):
@@ -150,6 +158,33 @@ class SignedUpdateTests(unittest.TestCase):
             self.assertEqual(len(raw), 32)
             self.assertEqual(entry["id"], U.key_id(raw))
             self.assertEqual(trusted[entry["id"]], raw)
+
+    def test_clean_settings_use_default_github_channel(self):
+        from foilcast.engine import settings as S
+
+        eff, _warnings, _path = S.load_effective(os.path.join(self.root, "not-created-settings.json"))
+        self.assertEqual(eff["update"]["mode"], "github")
+        self.assertEqual(eff["update"]["github_repo"], "slove4ick-git/FoilCast")
+        self.assertTrue(eff["update"]["auto_check"])
+        fake = FakeGithub("slove4ick-git/FoilCast", {}, latest_status=(404, {}))
+        source = U.source_from_settings(eff, urlopen=fake)
+        self.assertIsInstance(source, U.GithubSource)
+        self.assertEqual(source.repo, "slove4ick-git/FoilCast")
+        with self.assertRaisesRegex(U.UpdateError, "немає опублікованого релізу"):
+            U.check(VERSION, source, self.trusted)
+        self.assertEqual(fake.calls, ["https://api.github.com/repos/slove4ick-git/FoilCast/releases/latest"])
+        self.assertNotIn("authorization", fake.headers[0])
+
+    def test_explicit_off_uses_no_network_requests(self):
+        from foilcast.engine import settings as S
+
+        path = os.path.join(self.root, "settings.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"update": {"mode": "off"}}, fh)
+        eff, _warnings, _path = S.load_effective(path)
+        fake = FakeGithub("slove4ick-git/FoilCast", {}, latest_status=(404, {}))
+        self.assertIsNone(U.source_from_settings(eff, urlopen=fake))
+        self.assertEqual(fake.calls, [])
 
     def test_mode_switching(self):
         self.assertIsNone(U.source_from_settings({"update": {"mode": "off", "folder_path": self.share}}))
@@ -373,8 +408,42 @@ class SignedUpdateTests(unittest.TestCase):
         with self.assertRaisesRegex(U.UpdateError, "обмежив кількість запитів"):
             U.check("1.12.7", src, self.trusted)
         src, _ = self._github(latest_status=(404, {}))
-        with self.assertRaisesRegex(U.UpdateError, "немає опублікованого релізу"):
+        with self.assertRaisesRegex(U.UpdateError, "немає опублікованого релізу") as missing:
             U.check("1.12.7", src, self.trusted)
+        self.assertNotIn("актуальну версію", str(missing.exception))
+
+    def test_github_timeout_is_reported_as_unavailable(self):
+        requests = []
+
+        def timeout(req, timeout=None):
+            requests.append((req.full_url, timeout))
+            raise TimeoutError("simulated timeout")
+
+        src = U.GithubSource("acme/foilcast", urlopen=timeout)
+        with self.assertRaisesRegex(U.UpdateError, "Немає з'єднання з GitHub") as unavailable:
+            U.check("1.12.7", src, self.trusted)
+        self.assertNotIn("актуальну версію", str(unavailable.exception))
+        self.assertEqual(requests, [("https://api.github.com/repos/acme/foilcast/releases/latest", 20)])
+
+    def test_github_invalid_signature_blocks_update_offer(self):
+        src, fake = self._github()
+        manifest = json.loads(fake.files["latest.json"])
+        manifest["sha256"] = "0" * 64
+        fake.files["latest.json"] = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
+        with self.assertRaisesRegex(U.UpdateError, "Підпис оновлення недійсний"):
+            U.check("1.12.7", src, self.trusted)
+        self.assertFalse(any(url.endswith(f"/{PKG}") for url in fake.calls))
+
+    def test_github_hash_mismatch_blocks_staging(self):
+        src, fake = self._github()
+        damaged = bytearray(fake.files[PKG])
+        damaged[-1] ^= 0xFF
+        fake.files[PKG] = bytes(damaged)
+        update = U.check("1.12.7", src, self.trusted)["update"]
+        staged = os.path.join(self.root, "staged")
+        with self.assertRaisesRegex(U.UpdateError, "Контрольна сума пакета не збігається"):
+            U.download(update, staged)
+        self.assertEqual(os.listdir(staged), [])
 
     def test_github_draft_or_prerelease_is_not_offered(self):
         src, _ = self._github(release_extra={"prerelease": True})
