@@ -10,21 +10,19 @@ FoilCast 将四张表——**库存**、**消耗（领用出库）**、**物料�
 **适用对象：** 从交货期较长（生产 + 海运/陆运）、分期付款（预付款 / 尾款）的供应商处采购铝箔、薄膜、纸张等材料的
 企业中的采购、计划和财务人员。
 
-> **状态：0.1.0，首个公开版本。** 使用结果前请与您自己的数据核对。
+> **状态：0.1.0 候选版本；尚未在 GitHub 发布。** 使用结果前请与您自己的数据核对。
 
 ![报告概览（合成数据）](docs/img/report_zh-CN.png)
 
-## 快速开始（3 步）
+## 快速开始
 
-1. 从发布页面下载 `FoilCast-0.1.0-windows-portable.zip`，校验（见“校验下载”）后解压到有写入权限的任意文件夹。
-2. 运行 `FoilCast.exe`，在 **语言** 菜单中选择语言（界面语言与报告语言可以不同）。
-3. 将四个文件拖入窗口（或 **数据 ▸ 下载模板…**，填写后拖回），点击 **生成报告**。
-   报告为 `output\result_<日期>.xlsx`，旁边有 `result_<日期>.html`（任意浏览器）和 CSV 文件。
+0.1.0 的 Windows 便携 ZIP 尚未发布，因此目前无法下载。现在如需试用 FoilCast，请按下方说明从源代码运行。
+发布版本后，可从 GitHub Releases 下载并校验便携 ZIP。
 
 没有自己的数据？`demo/` 文件夹中有**合成**示例（铝箔，CNY 和 EUR），见 `demo/*/README.md`。
 
 从源代码运行（Windows 或 Linux，Python 3.12/3.13）：`pip install -r requirements.txt`，然后 `python run_foilcast.py`
-（窗口，需要 PySide6）或 `python run_foilcast.py --cli …`（命令见[英文 README](README.md#quick-start-3-actions)）。
+（窗口，需要 PySide6）或 `python run_foilcast.py --cli …`（命令见[英文 README](README.md#quick-start)）。
 
 ## 输入数据
 
@@ -73,7 +71,8 @@ FoilCast 将四张表——**库存**、**消耗（领用出库）**、**物料�
 
 ## 已知限制
 
-- 窗口（GUI）和便携版由人工在 Windows 上测试；自动测试在无显示器的 Linux 上运行。
+- CI 会构建 Windows 便携包并检查其结构和控制台版本，但尚未由人工在 Windows 上测试。GUI 自动测试仅在 Linux offscreen 环境运行；
+  Windows GUI 行为尚未验证。
 - 未测试 WPS Office。在 LibreOffice 中，折叠批次行的物料合计在展开前可能偏小。
 - 中文文本为草稿，等待母语者审校（`tools/zh_review.py`）。
 - 使用中性配置时，报告中部分技术列标题（如 `days_since_receipt`）显示为字段名。
@@ -83,8 +82,8 @@ FoilCast 将四张表——**库存**、**消耗（领用出库）**、**物料�
 
 ## 校验下载
 
-每个版本都附有 `SHA256SUMS` 和 `SHA256SUMS.sig`（Ed25519）：Windows 上用 `certutil -hashfile 文件 SHA256`，其他系统用
-`sha256sum -c SHA256SUMS`；签名用 `python tools/verify_release.py --dir <文件夹>` 校验。
+已发布的签名版本包含 `SHA256SUMS` 和 `SHA256SUMS.sig`（Ed25519）：Windows 上用 `certutil -hashfile 文件 SHA256`，
+其他系统用 `sha256sum -c SHA256SUMS`；签名用 `python tools/verify_release.py --dir <文件夹>` 校验。
 
 
 ## 支持
