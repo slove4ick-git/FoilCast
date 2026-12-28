@@ -179,6 +179,11 @@ def import_review(path, reviewer="", dry_run=False):
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except AttributeError:
+            pass
     a = list(sys.argv[1:] if argv is None else argv)
     if "--export" in a:
         p = a[a.index("--export") + 1]

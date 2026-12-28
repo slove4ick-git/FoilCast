@@ -190,6 +190,11 @@ def markdown(rows):
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except AttributeError:
+            pass
     a = list(sys.argv[1:] if argv is None else argv)
     rows = scan()
     tot = collections.Counter(c for _, _, c, _ in rows)

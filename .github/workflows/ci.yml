@@ -94,6 +94,9 @@ jobs:
     name: Windows portable build (PyInstaller onedir)
     runs-on: windows-latest
     needs: [scan, engine-tests]
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

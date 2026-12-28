@@ -179,6 +179,11 @@ def publish(key_path, package_dir=DEFAULT_PACKAGE_DIR, out_dir=DEFAULT_OUT, fold
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except AttributeError:
+            pass
     ap = argparse.ArgumentParser(description="Підписаний реліз FoilCast для GitHub Release і папки оновлень")
     ap.add_argument("--key", required=True, help="приватний ключ Ed25519 (PEM) поза репозиторієм")
     ap.add_argument("--passphrase-env", help="змінна середовища з паролем ключа")

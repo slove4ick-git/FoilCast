@@ -16,6 +16,11 @@ from foilcast.engine import autofind, reference  # noqa: E402
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except AttributeError:
+            pass
     ap = argparse.ArgumentParser(description="Створити еталон FoilCast (знеособлена копія реальних файлів)")
     ap.add_argument("--input", default=os.path.join(ROOT, "input"))
     for sid in ("zalyshky", "spysano", "dovidnyk", "zayavky"):

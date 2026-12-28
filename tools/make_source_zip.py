@@ -161,6 +161,11 @@ def verify(zpath):
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except AttributeError:
+            pass
     ap = argparse.ArgumentParser(description="Source ZIP FoilCast без даних, збірок і кешів")
     ap.add_argument("--out", default=os.path.join(ROOT, "dist"))
     a = ap.parse_args(argv)

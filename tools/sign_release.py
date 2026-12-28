@@ -45,6 +45,11 @@ def sign_file(manifest_path, key_path, passphrase=None, repo_root=ROOT):
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except AttributeError:
+            pass
     ap = argparse.ArgumentParser(description="Підписати latest.json (Ed25519)")
     ap.add_argument("manifest")
     ap.add_argument("--key", required=True)
