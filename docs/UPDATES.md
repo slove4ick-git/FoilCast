@@ -1,6 +1,12 @@
 # Program updates (0.9.0, phase 8)
 
-Updating is **off by default** (`update.mode = "off"`). No update address is stored in the code.
+The portable build checks the public GitHub release feed in the background by default, without an authentication token.
+The default repository is configured in `foilcast/engine/settings.py`; the GUI and updater read it from settings.
+Users can explicitly select `off` or use a folder source instead.
+
+Automatic checks run at startup and every four hours on a portable build. They run asynchronously: an unavailable
+network or a repository with no published release does not block report processing and is never treated as proof that
+the installed version is current. Automatic errors are logged; a manual check reports the failure.
 
 ## Settings (`settings.json` or *Settings → Program updates*)
 

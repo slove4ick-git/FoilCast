@@ -4,23 +4,22 @@
 
 FoilCast turns four tables — **stock**, **consumption** (write-offs), an **item reference** and, optionally,
 **supplier orders** — into one planning report: how many days the stock lasts, what to buy and when, and which
-supplier payments are due. It runs offline on a Windows PC; no Excel, server or cloud service is needed.
+supplier payments are due. Report processing runs locally on Windows; it needs no Excel or server. By default, a
+background update check contacts the public GitHub release feed; user files and reports are never uploaded.
 
 **For whom:** purchasing, planning and finance people in companies that buy foil, film, paper or similar materials
 from suppliers with long lead times (production + sea/road transport) and pay in parts (advance / balance).
 
-> **Status: 0.1.0, first public release.** Check the results against your own data before you rely on them.
+> **Status: 0.1.0 release candidate; it has not been published on GitHub.** Check the results against your own data before
+> you rely on them.
 > The Chinese texts are a draft that has not yet been reviewed by a native speaker.
 
 ![Report overview (synthetic data)](docs/img/report_en.png)
 
-## Quick start (3 actions)
+## Quick start
 
-1. Download `FoilCast-0.1.0-windows-portable.zip` from the release page, check it (see *Verify the download*) and unzip it
-   into any folder you can write to (for example `Documents\FoilCast`; not `Program Files`).
-2. Run `FoilCast.exe`. Choose the language in the **Language** menu (interface and report language can differ).
-3. Drag your four files onto the window (or **Data ▸ Download template…**, fill it, drag it back) and press **Create report**.
-   The report opens as `output\result_<date>.xlsx`; next to it are `result_<date>.html` (any browser) and CSV files.
+The Windows portable ZIP for 0.1.0 has not been published, so it is not currently available to download. To try FoilCast now,
+run it from source using the instructions below. A portable ZIP can be downloaded and verified after a release is published.
 
 Try it without your own data: the folder `demo/` contains **synthetic** examples (foil, CNY and EUR) — see `demo/*/README.md`.
 
@@ -32,6 +31,12 @@ From the source code (Windows or Linux, Python 3.12/3.13): `pip install -r requi
       --dovidnyk demo/synthetic_eu_eur/items.csv --zayavky demo/synthetic_eu_eur/orders.csv --out output/demo
 
 (`--zalyshky` = stock, `--spysano` = consumption, `--dovidnyk` = item reference, `--zayavky` = supplier orders; on Linux use `\` instead of `^`.)
+
+## Video tutorials
+
+- [简体中文: 视频教程](https://www.youtube.com/playlist?list=PLd5uvEow9FqA)
+- [English: Video tutorials](https://www.youtube.com/playlist?list=PLYvrPc1MUn4A)
+- [Українська: Відеоуроки](https://www.youtube.com/playlist?list=PLM0yZ0wYSu0o)
 
 ## Input data
 
@@ -74,7 +79,8 @@ creating a profile, updates and security.
 ## FAQ
 
 **Do I need Excel?** No. The `.xlsx` opens in Excel or LibreOffice; the `.html` copy opens in any browser.
-**Does it send data anywhere?** No. It works offline. Update checks are off by default (`docs/UPDATES.md`).
+**Does it send data anywhere?** User files and reports are not uploaded. An unauthenticated background check for GitHub
+release metadata is enabled by default and can be turned off in Settings (`docs/UPDATES.md`).
 **Exchange rates?** You type them in the settings; nothing is downloaded. Amounts in different currencies are never added silently.
 **The report says "Input file dates differ".** The files were exported on different days; export them again for one date.
 **Can I use it for something other than foil?** Yes — any material; set its unit and names in a profile (`business.materials`).
@@ -82,18 +88,21 @@ creating a profile, updates and security.
 
 ## Known limitations
 
-- The window (GUI) and the portable build are tested by people on Windows; the automatic tests run on Linux without a display.
+- CI builds the Windows portable package and checks its contents and console version, but it has not been manually tested on
+  Windows. GUI tests run offscreen on Linux; Windows GUI behaviour is not verified.
 - WPS Office was not checked. In LibreOffice the total of a code with collapsed batch rows may show less until expanded.
 - zh-CN texts are a draft awaiting native-speaker review (`tools/zh_review.py`).
 - With the neutral profile some technical column headers (e.g. `days_since_receipt`) appear in the report as field names.
 - The *Overview* "in transit" card always names the sea / hub / Europe stages, also for routes without a hub.
 - The extended orders workbook (containers) exists in Ukrainian only; orders in CSV/JSON carry batch data only.
-- Updates: the build has no trusted signing key until the publisher adds one, so no update is accepted (`docs/UPDATES.md`).
+- Updates: checks run in the background by default; installation requires a trusted Ed25519 signature, matching SHA-256
+  and explicit confirmation. An unavailable network or release is not reported as "up to date" (`docs/UPDATES.md`).
 
 ## Verify the download
 
-Each release has `SHA256SUMS` and `SHA256SUMS.sig` (Ed25519). Check the hash (`certutil -hashfile FILE SHA256` on Windows,
-`sha256sum -c SHA256SUMS` elsewhere) and the signature: `python tools/verify_release.py --dir <download folder>`.
+Published signed releases include `SHA256SUMS` and `SHA256SUMS.sig` (Ed25519). Check the hash
+(`certutil -hashfile FILE SHA256` on Windows, `sha256sum -c SHA256SUMS` elsewhere) and the signature:
+`python tools/verify_release.py --dir <download folder>`.
 
 ## Development
 

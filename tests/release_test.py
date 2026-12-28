@@ -4,10 +4,13 @@ All data are synthetic. Runs without PySide6 (command line + engine)."""
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
+import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -138,6 +141,49 @@ class DocsTests(unittest.TestCase):
 
 
 class ReleaseToolTests(unittest.TestCase):
+    def test_portable_zip_has_unique_members_and_keeps_added_files(self):
+        from unittest.mock import patch
+        from tools import make_release as MR
+
+        with tempfile.TemporaryDirectory(prefix="foilcast_portable_") as tmp:
+            portable = os.path.join(tmp, "portable")
+            out = os.path.join(tmp, "out")
+            os.makedirs(os.path.join(portable, "_internal"))
+            os.makedirs(out)
+            for name in ("FoilCast.exe", "FoilCast_DEBUG.exe", "FoilCastUpdater.exe"):
+                with open(os.path.join(portable, name), "wb") as fh:
+                    fh.write(b"synthetic executable")
+            with open(os.path.join(portable, "README.md"), "wb") as fh:
+                fh.write(b"stale bundled readme")
+
+            with patch.object(MR.PR, "check_build"):
+                zpath, top = MR.build_portable(portable, out, "0.1.0")
+
+            with zipfile.ZipFile(zpath) as archive:
+                names = archive.namelist()
+                self.assertEqual(len(names), len(set(names)))
+                readme = f"{top}/README.md"
+                self.assertEqual(archive.namelist().count(readme), 1)
+                with open(os.path.join(ROOT, "README.md"), "rb") as fh:
+                    self.assertEqual(archive.read(readme), fh.read())
+
+    def test_unpack_and_check_rejects_duplicate_members(self):
+        from tools import make_release as MR
+
+        with tempfile.TemporaryDirectory(prefix="foilcast_duplicate_") as tmp:
+            zpath = os.path.join(tmp, "duplicate.zip")
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", UserWarning)
+                with zipfile.ZipFile(zpath, "w") as archive:
+                    archive.writestr("FoilCast-0.1.0/README.md", b"first")
+                    archive.writestr("FoilCast-0.1.0/README.md", b"second")
+            extracted, _base, errors = MR.unpack_and_check(zpath, ())
+            try:
+                self.assertIn("duplicate member: FoilCast-0.1.0/README.md", errors)
+                self.assertEqual(os.listdir(extracted), [])
+            finally:
+                shutil.rmtree(extracted)
+
     def test_sums_signature_and_tamper(self):
         from tools import gen_keys, verify_release as VR
         from tools.sign_release import sign_bytes, load_private_key

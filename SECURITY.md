@@ -14,7 +14,8 @@ only asks the maintainers for a private contact channel and contains no details.
 
 - The application is offline-first: it reads the files you select and writes results to the output folder.
 - Never attach real stock, consumption or supplier data to issues. Use the synthetic examples.
-- No telemetry, no network access except the optional update check (off by default).
+- No telemetry and no upload of user files or reports. The unauthenticated HTTPS update check for public release metadata
+  is enabled by default and can be turned off in Settings; GitHub receives ordinary connection metadata.
 - Updates: `off` / local folder / GitHub. A release is accepted only if `latest.json` is signed (Ed25519) by a key
   built into the program (`foilcast/update_keys.json`), the version is newer and the package matches the signed
   SHA-256 and size; installation needs the user's consent and keeps a backup (`docs/UPDATES.md`).

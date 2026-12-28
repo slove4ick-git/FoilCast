@@ -7,7 +7,7 @@ FoilCast's engine decides **by identifiers**, never by the text of a header or a
 | Headers and markers of the **input files** of one accounting system | `foilcast/profiles/<id>.json` (built-in) or `<program folder>/profiles/<id>.json` (yours) | reading files, detecting a file's role, recognising foreign cell text (units, currencies, "no", routes) |
 | Terms of the **program's own output** that carry an identifier (sheet names, batch states, payment parts, statuses) | `foilcast/locales/<lang>.json` | writing reports and reading previous reports |
 
-Adding a language = adding `locales/<lang>.json` with the same keys (a test checks keys and `{placeholders}`).
+Adding a language requires updating the localization catalogs; see [`I18N.md`](I18N.md). Tests check catalog keys and `{placeholders}`.
 Adding a system = adding one profile; **no code changes**.
 
 ## Selecting a profile
