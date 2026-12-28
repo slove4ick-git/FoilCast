@@ -135,7 +135,21 @@ class SignedUpdateTests(unittest.TestCase):
             text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
             urls = set(re.findall(r"https?://[^\s\"'{}]+", text))
             self.assertTrue(urls <= {"https://api.github.com", "https://github.com"}, (rel, urls))
-        self.assertEqual(json.load(open(os.path.join(ROOT, "foilcast", "update_keys.json")))["keys"], [])
+        keys_path = os.path.join(ROOT, "foilcast", "update_keys.json")
+        registry = json.load(open(keys_path, encoding="utf-8"))
+        self.assertIsInstance(registry, dict)
+        entries = registry.get("keys")
+        self.assertIsInstance(entries, list)
+        self.assertTrue(entries)
+        trusted = U.load_trusted_keys(keys_path)
+        self.assertEqual(len(trusted), len(entries))
+        for entry in entries:
+            self.assertIsInstance(entry, dict)
+            self.assertRegex(entry.get("id", ""), r"^[0-9a-f]{16}$")
+            raw = base64.b64decode(entry["public_key"], validate=True)
+            self.assertEqual(len(raw), 32)
+            self.assertEqual(entry["id"], U.key_id(raw))
+            self.assertEqual(trusted[entry["id"]], raw)
 
     def test_mode_switching(self):
         self.assertIsNone(U.source_from_settings({"update": {"mode": "off", "folder_path": self.share}}))
