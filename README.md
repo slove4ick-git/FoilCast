@@ -9,18 +9,16 @@ supplier payments are due. It runs offline on a Windows PC; no Excel, server or 
 **For whom:** purchasing, planning and finance people in companies that buy foil, film, paper or similar materials
 from suppliers with long lead times (production + sea/road transport) and pay in parts (advance / balance).
 
-> **Status: 0.1.0, first public release.** Check the results against your own data before you rely on them.
+> **Status: 0.1.0 release candidate; it has not been published on GitHub.** Check the results against your own data before
+> you rely on them.
 > The Chinese texts are a draft that has not yet been reviewed by a native speaker.
 
 ![Report overview (synthetic data)](docs/img/report_en.png)
 
-## Quick start (3 actions)
+## Quick start
 
-1. Download `FoilCast-0.1.0-windows-portable.zip` from the release page, check it (see *Verify the download*) and unzip it
-   into any folder you can write to (for example `Documents\FoilCast`; not `Program Files`).
-2. Run `FoilCast.exe`. Choose the language in the **Language** menu (interface and report language can differ).
-3. Drag your four files onto the window (or **Data ▸ Download template…**, fill it, drag it back) and press **Create report**.
-   The report opens as `output\result_<date>.xlsx`; next to it are `result_<date>.html` (any browser) and CSV files.
+The Windows portable ZIP for 0.1.0 has not been published, so it is not currently available to download. To try FoilCast now,
+run it from source using the instructions below. A portable ZIP can be downloaded and verified after a release is published.
 
 Try it without your own data: the folder `demo/` contains **synthetic** examples (foil, CNY and EUR) — see `demo/*/README.md`.
 
@@ -82,7 +80,8 @@ creating a profile, updates and security.
 
 ## Known limitations
 
-- The window (GUI) and the portable build are tested by people on Windows; the automatic tests run on Linux without a display.
+- CI builds the Windows portable package and checks its contents and console version, but it has not been manually tested on
+  Windows. GUI tests run offscreen on Linux; Windows GUI behaviour is not verified.
 - WPS Office was not checked. In LibreOffice the total of a code with collapsed batch rows may show less until expanded.
 - zh-CN texts are a draft awaiting native-speaker review (`tools/zh_review.py`).
 - With the neutral profile some technical column headers (e.g. `days_since_receipt`) appear in the report as field names.
@@ -92,8 +91,9 @@ creating a profile, updates and security.
 
 ## Verify the download
 
-Each release has `SHA256SUMS` and `SHA256SUMS.sig` (Ed25519). Check the hash (`certutil -hashfile FILE SHA256` on Windows,
-`sha256sum -c SHA256SUMS` elsewhere) and the signature: `python tools/verify_release.py --dir <download folder>`.
+Published signed releases include `SHA256SUMS` and `SHA256SUMS.sig` (Ed25519). Check the hash
+(`certutil -hashfile FILE SHA256` on Windows, `sha256sum -c SHA256SUMS` elsewhere) and the signature:
+`python tools/verify_release.py --dir <download folder>`.
 
 ## Development
 
