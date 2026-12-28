@@ -78,6 +78,11 @@ def register_existing(pem_path, passphrase=None, keys_file=KEYS_FILE, comment=""
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except AttributeError:
+            pass
     ap = argparse.ArgumentParser(description="Пара ключів Ed25519 для підпису оновлень FoilCast")
     ap.add_argument("--private-dir", help="папка для приватного ключа ПОЗА репозиторієм (новий ключ)")
     ap.add_argument("--register-existing", metavar="PEM", help="не створювати ключ, а додати відкритий ключ наявного PEM")
