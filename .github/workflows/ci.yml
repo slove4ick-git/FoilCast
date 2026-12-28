@@ -19,8 +19,8 @@ jobs:
     name: secret / personal-data scan (strict)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Scan for secrets, keys, personal paths and real company names
@@ -32,8 +32,8 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install engine dependencies (no GUI)
@@ -72,8 +72,8 @@ jobs:
     name: GUI tests (Qt offscreen, Linux)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: System libraries for Qt
@@ -98,9 +98,9 @@ jobs:
       PYTHONUTF8: "1"
       PYTHONIOENCODING: "utf-8"
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v5
-        with:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v7
+        with:v0.1.1
           python-version: "3.13"
       - name: Install dependencies
         run: |
@@ -116,7 +116,7 @@ jobs:
           }
           & dist\FoilCast\FoilCast_DEBUG.exe --version
           if ($LASTEXITCODE -ne 0) { throw "--version failed" }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: FoilCast-portable-unsigned-${{ github.sha }}
           path: dist/FoilCast
