@@ -4,7 +4,8 @@
 
 FoilCast turns four tables — **stock**, **consumption** (write-offs), an **item reference** and, optionally,
 **supplier orders** — into one planning report: how many days the stock lasts, what to buy and when, and which
-supplier payments are due. It runs offline on a Windows PC; no Excel, server or cloud service is needed.
+supplier payments are due. Report processing runs locally on Windows; it needs no Excel or server. By default, a
+background update check contacts the public GitHub release feed; user files and reports are never uploaded.
 
 **For whom:** purchasing, planning and finance people in companies that buy foil, film, paper or similar materials
 from suppliers with long lead times (production + sea/road transport) and pay in parts (advance / balance).
@@ -78,7 +79,8 @@ creating a profile, updates and security.
 ## FAQ
 
 **Do I need Excel?** No. The `.xlsx` opens in Excel or LibreOffice; the `.html` copy opens in any browser.
-**Does it send data anywhere?** No. It works offline. Update checks are off by default (`docs/UPDATES.md`).
+**Does it send data anywhere?** User files and reports are not uploaded. An unauthenticated background check for GitHub
+release metadata is enabled by default and can be turned off in Settings (`docs/UPDATES.md`).
 **Exchange rates?** You type them in the settings; nothing is downloaded. Amounts in different currencies are never added silently.
 **The report says "Input file dates differ".** The files were exported on different days; export them again for one date.
 **Can I use it for something other than foil?** Yes — any material; set its unit and names in a profile (`business.materials`).
@@ -93,7 +95,8 @@ creating a profile, updates and security.
 - With the neutral profile some technical column headers (e.g. `days_since_receipt`) appear in the report as field names.
 - The *Overview* "in transit" card always names the sea / hub / Europe stages, also for routes without a hub.
 - The extended orders workbook (containers) exists in Ukrainian only; orders in CSV/JSON carry batch data only.
-- Updates: the build has no trusted signing key until the publisher adds one, so no update is accepted (`docs/UPDATES.md`).
+- Updates: checks run in the background by default; installation requires a trusted Ed25519 signature, matching SHA-256
+  and explicit confirmation. An unavailable network or release is not reported as "up to date" (`docs/UPDATES.md`).
 
 ## Verify the download
 
