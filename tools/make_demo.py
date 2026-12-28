@@ -7,7 +7,6 @@ All codes, names, suppliers and amounts are invented ("SYN-…"); no real data. 
 and every folder has README.md with the word SYNTHETIC."""
 import argparse
 import datetime as dt
-import filecmp
 import os
 import shutil
 import sys
@@ -93,6 +92,12 @@ def write(folder):
     return out
 
 
+def _norm(path):
+    """Вміст файла з єдиними закінченнями рядків (CRLF -> LF)."""
+    with open(path, "rb") as fh:
+        return fh.read().replace(b"\r\n", b"\n")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true")
@@ -105,21 +110,23 @@ def main(argv=None):
     tmp = tempfile.mkdtemp(prefix="foilcast_demo_")
     try:
         write(tmp)
-        cmp = filecmp.dircmp(tmp, target)
+        # Порівняння за ВМІСТОМ з нормалізацією закінчень рядків: генератор пише CSV із CRLF, а Git (text=auto / eol=lf)
+        # зберігає їх з LF; без нормалізації перевірка падала на Linux-CI після коміту з Windows.
         bad = []
-
-        def walk(c, rel=""):
-            bad.extend(os.path.join(rel, f) for f in c.left_only + c.right_only + c.diff_files)
-            for k, sub in c.subdirs.items():
-                walk(sub, os.path.join(rel, k))
-        walk(cmp)
-        # dircmp compares shallowly by stat; compare content explicitly
+        generated = set()
         for d, _s, files in os.walk(tmp):
             for f in files:
                 p = os.path.join(d, f)
-                q = os.path.join(target, os.path.relpath(p, tmp))
-                if os.path.isfile(q) and not filecmp.cmp(p, q, shallow=False):
-                    bad.append(os.path.relpath(p, tmp))
+                rel = os.path.relpath(p, tmp)
+                generated.add(rel)
+                q = os.path.join(target, rel)
+                if not os.path.isfile(q) or _norm(p) != _norm(q):
+                    bad.append(rel)
+        for d, _s, files in os.walk(target):
+            for f in files:
+                rel = os.path.relpath(os.path.join(d, f), target)
+                if rel not in generated:
+                    bad.append(rel)
         if bad:
             print("demo/ is out of date: " + ", ".join(sorted(set(bad))) + " — run python tools/make_demo.py")
             return 1
