@@ -26,6 +26,12 @@ Windows portable ZIP для версії 0.1.0 ще не опублікован�
 З вихідного коду (Windows або Linux, Python 3.12/3.13): `pip install -r requirements.txt`, далі `python run_foilcast.py`
 (вікно, потрібен PySide6) або `python run_foilcast.py --cli …` (команда — у [README англійською](README.md#quick-start)).
 
+## Відеоуроки
+
+- [简体中文: 视频教程](https://www.youtube.com/playlist?list=PLd5uvEow9FqA)
+- [English: Video tutorials](https://www.youtube.com/playlist?list=PLYvrPc1MUn4A)
+- [Українська: Відеоуроки](https://www.youtube.com/playlist?list=PLM0yZ0wYSu0o)
+
 ## Вхідні дані
 
 Формати: XLSX/XLSM/XLS, ODS, CSV/TSV/TXT (кодування й роздільник визначаються), JSON, HTML-таблиці, Excel XML 2003,
