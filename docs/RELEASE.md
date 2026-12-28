@@ -36,6 +36,18 @@ A release = files on a GitHub Release (and, optionally, the same update files in
 
 The private key never goes to CI or to the repository; CI builds an **unsigned** portable artifact only.
 
+## CI rehearsal (unsigned)
+
+Run the manual `release-dry-run` workflow to build a Windows portable ZIP and a source ZIP. It extracts both into
+clean folders, checks their structure and entry points, rejects logs, output folders and private-key/local files,
+runs `python tools/scan_public.py --strict` against the extracted source tree, and attaches both ZIPs plus
+`SHA256SUMS` as an artifact. This artifact is **unsigned**: CI has no private key and does not sign it. It is not a
+release and must not be published as one.
+
+The owner performs signing locally with the private key kept offline:
+`python tools/make_release.py --key <offline folder>\foilcast-update-<id>.pem`. The private key must never be added
+to CI or the repository.
+
 ## Users: verify a download
 
 `python tools/verify_release.py --dir <folder with the downloaded files>` (or `--pubkey KEY.pub`), or compare

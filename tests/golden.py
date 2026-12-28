@@ -66,7 +66,17 @@ def _norm(v, tmp):
     if isinstance(v, float):
         return round(v, 6)
     if isinstance(v, str):
-        s = v.replace(tmp, "<TMP>").replace(tmp.replace("\\", "/"), "<TMP>")
+        s = v
+        tmp_posix = tmp.replace("\\", "/")
+        if tmp in s or tmp_posix in s:
+            s = s.replace(tmp, "<TMP>").replace(tmp_posix, "<TMP>").replace("\\", "/")
+        else:
+            temp_root = tempfile.gettempdir().replace("\\", "/").rstrip("/")
+            temp_root_rx = re.escape(temp_root).replace("/", r"[\\/]")
+            match = re.search(temp_root_rx, s, re.I)
+            if match:
+                s = s[:match.start()] + s[match.start():].replace("\\", "/")
+                s = re.sub(temp_root_rx + "/", "/tmp/", s, flags=re.I)
         s = re.sub(r"foilcast_[a-z0-9_]{6,}", "<TMPNAME>", s)
         for rx, rep in _TS_RX:
             s = rx.sub(rep, s)
