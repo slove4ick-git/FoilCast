@@ -141,6 +141,22 @@ class DocsTests(unittest.TestCase):
 
 
 class ReleaseToolTests(unittest.TestCase):
+    def test_portable_smoke_replaces_non_utf8_output(self):
+        from unittest.mock import patch
+        from tools import make_release as MR
+
+        run = subprocess.run
+
+        def run_exe(_command, **kwargs):
+            script = f"import sys; print({VERSION!r}); sys.stdout.flush(); sys.stdout.buffer.write(b'\\x98')"
+            return run([PY, "-c", script], capture_output=True, text=True,
+                       errors=kwargs.get("errors"), timeout=kwargs.get("timeout"))
+
+        with patch.object(MR.platform, "system", return_value="Windows"), \
+                patch.object(MR.subprocess, "run", side_effect=run_exe):
+            rows = MR.portable_smoke("synthetic")
+        self.assertEqual([row[1] for row in rows], ["PASS", "PASS"])
+
     def test_portable_zip_has_unique_members_and_keeps_added_files(self):
         from unittest.mock import patch
         from tools import make_release as MR
