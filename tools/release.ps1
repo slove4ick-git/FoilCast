@@ -295,7 +295,13 @@ function Invoke-Draft {
     try {
         if ($diffCode -eq 1) {
             Write-Host "Dependency requirements changed since $latestTag; running the project installer."
-            Invoke-Checked (Join-Path $Root "01_install_dependencies.bat") @()
+            $previousNoPause = $env:FOILCAST_NOPAUSE
+            $env:FOILCAST_NOPAUSE = "1"
+            try {
+                Invoke-Checked (Join-Path $Root "01_install_dependencies.bat") @()
+            } finally {
+                $env:FOILCAST_NOPAUSE = $previousNoPause
+            }
         }
         Invoke-Checked $python @("-m", "pip", "check")
         Write-Host "Verified Python package versions:"
@@ -410,6 +416,10 @@ function Invoke-Publish {
     Write-Host "Still to verify separately: installing this version from a copy of the previous portable release."
 }
 
+$previousPythonUtf8 = $env:PYTHONUTF8
+$previousPythonIoEncoding = $env:PYTHONIOENCODING
+$env:PYTHONUTF8 = "1"
+$env:PYTHONIOENCODING = "utf-8"
 Push-Location $Root
 try {
     if ($PSVersionTable.PSVersion -lt [version]"5.1") {
@@ -422,4 +432,6 @@ try {
     }
 } finally {
     Pop-Location
+    $env:PYTHONUTF8 = $previousPythonUtf8
+    $env:PYTHONIOENCODING = $previousPythonIoEncoding
 }
