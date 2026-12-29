@@ -120,8 +120,8 @@ class DocsTests(unittest.TestCase):
                 self.assertTrue(os.path.exists(os.path.join(ROOT, "docs", link)), link)
 
     def test_public_history_is_one_release(self):
-        self.assertEqual(VERSION, "0.1.0")
-        self.assertEqual([h[0] for h in HISTORY], ["0.1.0"])
+        self.assertEqual(VERSION, "0.1.1")
+        self.assertEqual([h[0] for h in HISTORY[:2]], ["0.1.1", "0.1.0"])
         for f in ("CHANGELOG.md", "CHANGE_SUMMARY.md", "CURRENT_STATE.md"):
             with open(os.path.join(ROOT, f), encoding="utf-8") as fh:
                 text = fh.read()

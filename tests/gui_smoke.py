@@ -159,7 +159,7 @@ def main():
     from foilcast.engine import VERSION
     txt = dlg.findChild(type(w.log_view)).toPlainText()
     check("«Історія версій»: вікно з поточною версією і датою релізу",
-          txt.startswith(f"Версія {VERSION} — реліз ") and "Версія 0.1.0" in txt)
+          txt.startswith(f"Версія {VERSION} — реліз ") and f"Версія {VERSION}" in txt)
     dlg.close()
     # --- 1.9.0: A1–A8 ---
     from PySide6.QtWidgets import QFileDialog

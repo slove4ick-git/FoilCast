@@ -126,6 +126,16 @@ class SignedUpdateTests(unittest.TestCase):
         self.assertEqual(VERSION, HISTORY[0][0])
         self.assertTrue(release_summary(VERSION))
 
+    def test_existing_signing_key_check_does_not_modify_keyring(self):
+        before = open(self.keys_file, "rb").read()
+        self.assertEqual(gen_keys.verify_existing(self.key_path, keys_file=self.keys_file), self.kid)
+        self.assertEqual(open(self.keys_file, "rb").read(), before)
+        other_file = os.path.join(self.root, "other_keys.json")
+        _other_id, other_key = gen_keys.generate(os.path.join(self.root, "other"), keys_file=other_file)
+        with self.assertRaises(ValueError):
+            gen_keys.verify_existing(other_key, keys_file=self.keys_file)
+        self.assertEqual(open(self.keys_file, "rb").read(), before)
+
     def test_default_update_source_uses_public_github(self):
         from foilcast.engine.settings import DEFAULTS
         self.assertEqual(DEFAULTS["update"], {

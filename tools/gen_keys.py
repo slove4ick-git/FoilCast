@@ -70,11 +70,30 @@ def generate(private_dir, passphrase=None, register=True, keys_file=KEYS_FILE, r
 
 def register_existing(pem_path, passphrase=None, keys_file=KEYS_FILE, comment=""):
     """0.1.0: додати відкритий ключ наявного приватного ключа (PEM) у файл довірених ключів (ідемпотентно). -> key_id."""
+    public_raw = _public_from_private(pem_path, passphrase)
+    return register_public_key(public_raw, keys_file, comment)
+
+
+def _public_from_private(pem_path, passphrase=None):
     from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
     with open(pem_path, "rb") as fh:
         key = serialization.load_pem_private_key(fh.read(), password=passphrase.encode("utf-8") if passphrase else None)
-    pub = key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
-    return register_public_key(pub, keys_file, comment)
+    if not isinstance(key, Ed25519PrivateKey):
+        raise ValueError("Ключ не Ed25519")
+    return key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+
+
+def verify_existing(pem_path, passphrase=None, keys_file=KEYS_FILE):
+    """Перевірити наявний Ed25519-ключ проти committed keyring без запису у файл. -> key_id."""
+    if inside(pem_path, ROOT):
+        raise ValueError("Приватний ключ має бути поза папкою вихідного коду")
+    from foilcast.engine.updates import key_id, load_trusted_keys
+    public_raw = _public_from_private(pem_path, passphrase)
+    kid = key_id(public_raw)
+    if load_trusted_keys(keys_file).get(kid) != public_raw:
+        raise ValueError(f"Відкритого ключа {kid} немає у {keys_file}")
+    return kid
 
 
 def main(argv=None):
@@ -86,6 +105,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Пара ключів Ed25519 для підпису оновлень FoilCast")
     ap.add_argument("--private-dir", help="папка для приватного ключа ПОЗА репозиторієм (новий ключ)")
     ap.add_argument("--register-existing", metavar="PEM", help="не створювати ключ, а додати відкритий ключ наявного PEM")
+    ap.add_argument("--check-existing", metavar="PEM", help="перевірити, що публічний ключ PEM уже є у keyring (без запису)")
     ap.add_argument("--passphrase-env", help="назва змінної середовища з паролем для приватного ключа")
     ap.add_argument("--no-register", action="store_true", help="не додавати відкритий ключ у foilcast/update_keys.json")
     ap.add_argument("--keys-file", default=KEYS_FILE,
@@ -104,6 +124,14 @@ def main(argv=None):
             print(f"[ПОМИЛКА] {exc}", file=sys.stderr)
             return 1
         print(f"Відкритий ключ {kid} є у {a.keys_file}.")
+        return 0
+    if a.check_existing:
+        try:
+            kid = verify_existing(a.check_existing, pw, a.keys_file)
+        except (OSError, ValueError, TypeError) as exc:
+            print(f"[ПОМИЛКА] {exc}", file=sys.stderr)
+            return 1
+        print(f"Наявний ключ {kid} відповідає відкритому ключу у {a.keys_file}.")
         return 0
     if not a.private_dir:
         print("[ПОМИЛКА] вкажіть --private-dir або --register-existing", file=sys.stderr)

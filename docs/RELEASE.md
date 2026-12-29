@@ -1,54 +1,64 @@
 # Releasing FoilCast
 
-A release = files on a GitHub Release (and, optionally, the same update files in a company folder):
+A release contains exactly these seven GitHub Release assets:
 
 | File | What |
 |---|---|
-| `FoilCast-<v>-windows-portable.zip` | the real PyInstaller build + README, LICENSE, docs, demo |
-| `FoilCast_Source_v<v>.zip` | source without data, builds, caches or secrets |
-| `FoilCast-<v>.zip`, `latest.json`, `latest.json.sig` | package and signed manifest for the program's own updater |
-| `SHA256SUMS`, `SHA256SUMS.sig` | hashes of all files and their Ed25519 signature |
-| `RELEASE_REPORT.md` | PASS / FAIL / NOT RUN of every check (attach to the release notes, not as an asset) |
+| `FoilCast-<v>-windows-portable.zip` | PyInstaller build plus README, license, docs and synthetic demo |
+| `FoilCast_Source_v<v>.zip` | source without user data, builds, caches or secrets |
+| `FoilCast-<v>.zip`, `latest.json`, `latest.json.sig` | app package and signed updater manifest |
+| `SHA256SUMS`, `SHA256SUMS.sig` | hashes of the release files and their Ed25519 signature |
 
-## Steps (maintainer, Windows)
+`RELEASE_REPORT.md` and the local SHA report are not uploaded. The private key is never added to Git, CI or a GitHub
+Release. The public key must already be committed in `foilcast/update_keys.json`.
 
-**Short way (0.1.0):** `09_make_release.bat` does steps 3–5 in one go: finds or creates the key in
-`%USERPROFILE%\FoilCast_keys`, registers its public key in `foilcast/update_keys.json`, builds the portable folder
-(`03_build_portable_exe.bat`, including the EXE self-test) and runs `tools/make_release.py`. Commit the changed
-`foilcast/update_keys.json` (public key only) and back up the key folder offline.
+## Windows maintainer workflow (PowerShell 5.1)
 
-1. Version: `foilcast/engine/__init__.py` (`VERSION`) and the first entry of `foilcast/engine/history.py`; `python tools/gen_changelog.py`.
-2. Green CI on `main` (all jobs, including *Windows portable build*).
-3. Once per maintainer: `python tools/gen_keys.py --private-dir <offline folder>`; commit the updated
-   `foilcast/update_keys.json` **before** building (the build must contain the public key).
-4. Build on Windows: `04_selftest.bat`, then `03_build_portable_exe.bat` → `dist\FoilCast`. Start `FoilCast.exe` once by hand.
-5. `python tools/make_release.py --key <offline folder>\foilcast-update-<id>.pem` → `dist\public\<v>\`.
-   The tool unpacks every ZIP into a clean folder and checks structure, entry points, strict public scan (no secrets,
-   keys, personal paths, real names), runs the command line on the synthetic demo, starts `FoilCast_DEBUG.exe --version`
-   and `--selftest` (Windows), writes `SHA256SUMS` + signature and verifies them. It fails on any FAIL.
-6. Tag and publish (example with GitHub CLI):
+Set `FOILCAST_KEY` to the existing offline Ed25519 private-key file and `FOILCAST_VENV` to the approved project venv
+in the current PowerShell session. Do not put either value in the repository. Then use these two commands:
 
-       git tag -s v<v> -m "FoilCast <v>" && git push origin v<v>
-       gh release create v<v> --title "FoilCast <v>" --notes-file CHANGE_SUMMARY.md dist\public\<v>\*.zip dist\public\<v>\latest.json* dist\public\<v>\SHA256SUMS*
+```powershell
+.\tools\release.ps1 -Mode Draft -KeyPath $env:FOILCAST_KEY -VenvPath $env:FOILCAST_VENV
+.\tools\release.ps1 -Mode Publish
+```
 
-7. Optional company mirror: copy `latest.json`, `latest.json.sig`, `FoilCast-<v>.zip` into the update folder
-   (`06_publish_update.bat` does the same from the build).
+### Draft
 
-The private key never goes to CI or to the repository; CI builds an **unsigned** portable artifact only.
+Draft mode:
+
+1. Requires a clean worktree, `HEAD` equal to freshly fetched `origin/main`, and a successful `ci` run on `main` for
+   that exact SHA.
+2. Reads the version from `foilcast/engine/__init__.py`, checks it is not already published, and requires the explicit
+   existing key to match a public key already in the committed keyring. It never generates or registers a key.
+3. Reports installed package versions and runs `pip check`. If `requirements.txt` or `requirements-build.txt` changed
+   since the latest stable release, it runs the standard `01_install_dependencies.bat` installer in the selected venv.
+4. Runs `09_make_release.bat` with the explicit key, then verifies the resulting package with
+   `tools/verify_release.py`. It records the source SHA and hashes of the seven assets in an ignored local report.
+5. Creates or reuses an annotated tag on that SHA and creates or continues a GitHub draft. Matching existing assets are
+   reused and missing assets are uploaded; an asset with an unexpected name or hash stops the process. Nothing is
+   overwritten and the release remains a draft.
+6. Extracts and opens the packaged `FoilCast.exe`. Complete one manual report using the synthetic data in
+   `demo/synthetic_eu_eur`, then confirm the result. Qt offscreen tests are not a manual GUI check.
+
+If a Draft run is interrupted, rerun it from the same clean `main` SHA. The local report, signed package, tag and draft
+must agree; mismatches stop rather than rebuild or overwrite. A tag pointing at another commit also stops.
+
+### Publish
+
+Run Publish only after the owner has manually checked the opened EXE and confirmed the report. It does not rebuild or
+sign. It verifies the local report, tag commit, all seven draft asset hashes and the draft status, changes the release
+to stable Latest, then checks the unauthenticated public `https://api.github.com/repos/slove4ick-git/FoilCast/releases/latest`
+endpoint. It never overwrites a published release.
+
+After publication, separately test installing the new version from a copy of the previous portable release. This check
+is not implied by release creation or CI.
 
 ## CI rehearsal (unsigned)
 
-Run the manual `release-dry-run` workflow to build a Windows portable ZIP and a source ZIP. It extracts both into
-clean folders, checks their structure and entry points, rejects logs, output folders and private-key/local files,
-runs `python tools/scan_public.py --strict` against the extracted source tree, and attaches both ZIPs plus
-`SHA256SUMS` as an artifact. This artifact is **unsigned**: CI has no private key and does not sign it. It is not a
-release and must not be published as one.
-
-The owner performs signing locally with the private key kept offline:
-`python tools/make_release.py --key <offline folder>\foilcast-update-<id>.pem`. The private key must never be added
-to CI or the repository.
+The manual `release-dry-run` workflow builds an unsigned Windows portable ZIP and source ZIP. It checks their structure,
+entry points and public contents. This artifact has no publisher signature and is not a release.
 
 ## Users: verify a download
 
 `python tools/verify_release.py --dir <folder with the downloaded files>` (or `--pubkey KEY.pub`), or compare
-`certutil -hashfile FILE SHA256` with `SHA256SUMS` and check the signature on a PC with the source.
+`certutil -hashfile FILE SHA256` with `SHA256SUMS` and verify its signature using the source.
