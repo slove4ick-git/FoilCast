@@ -58,11 +58,11 @@ if errorlevel 1 goto :fail
 
 echo.
 echo Готово.
-pause
+if not defined FOILCAST_NOPAUSE pause
 exit /b 0
 
 :fail
 echo.
 echo [ПОМИЛКА] Встановлення не завершено. Див. повідомлення вище.
-pause
+if not defined FOILCAST_NOPAUSE pause
 exit /b 1

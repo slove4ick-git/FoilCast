@@ -5,6 +5,9 @@
 """
 
 HISTORY = [
+    ('0.1.1', '2026-12-29', '- **0.1.1 maintenance release: updated dependencies used by the Windows portable build.**\n'
+     '- Updated the supported dependency ranges for PySide6-Essentials, xlrd, cryptography and PyInstaller.\n'
+     '- Added guarded Draft and Publish release automation that reuses the existing build, signing and verification tools.\n'),
     ('0.1.0', '2026-12-27', '- **0.1.0 release candidate: stock, consumption and supplier orders in one report with a payment plan and a purchase forecast.**\n'
      '- Documentation clarifies that 0.1.0 is not yet published, currency support depends on the active profile, and languages use localization catalogs.\n'
      '- README quick starts link to video tutorial playlists in Simplified Chinese, English and Ukrainian.\n'

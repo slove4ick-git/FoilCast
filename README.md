@@ -10,7 +10,7 @@ background update check contacts the public GitHub release feed; user files and 
 **For whom:** purchasing, planning and finance people in companies that buy foil, film, paper or similar materials
 from suppliers with long lead times (production + sea/road transport) and pay in parts (advance / balance).
 
-> **Status: 0.1.0 release candidate; it has not been published on GitHub.** Check the results against your own data before
+> **Latest published stable release: 0.1.0. Version 0.1.1 is being prepared and is not published yet.** Check the results against your own data before
 > you rely on them.
 > The Chinese texts are a draft that has not yet been reviewed by a native speaker.
 
@@ -18,8 +18,8 @@ from suppliers with long lead times (production + sea/road transport) and pay in
 
 ## Quick start
 
-The Windows portable ZIP for 0.1.0 has not been published, so it is not currently available to download. To try FoilCast now,
-run it from source using the instructions below. A portable ZIP can be downloaded and verified after a release is published.
+The Windows portable ZIP for the published 0.1.0 release is available through GitHub Releases. Version 0.1.1 is not yet
+available as a download. To try FoilCast now, run it from source using the instructions below.
 
 Try it without your own data: the folder `demo/` contains **synthetic** examples (foil, CNY and EUR) — see `demo/*/README.md`.
 
