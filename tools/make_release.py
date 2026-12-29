@@ -149,7 +149,7 @@ def portable_smoke(base):
     out = []
     for args, name in ((["--version"], "Portable EXE --version"), (["--selftest"], "Portable EXE --selftest")):
         try:
-            r = subprocess.run([exe] + args, cwd=base, capture_output=True, text=True, timeout=900)
+            r = subprocess.run([exe] + args, cwd=base, capture_output=True, text=True, errors="replace", timeout=900)
             ok = r.returncode == 0 and (VERSION in r.stdout if args == ["--version"] else True)
             out.append((name, "PASS" if ok else "FAIL", (r.stdout or r.stderr).strip().splitlines()[-1:] or ""))
         except (OSError, subprocess.TimeoutExpired) as exc:
