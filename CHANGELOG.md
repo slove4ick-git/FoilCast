@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.1.2 — 2026-12-31
+- **0.1.2 maintenance release: sanitised exception-template data and workbook metadata.**
+- Replaced organisation-specific folder, lead-time and intermediary values in `templates/exceptions.xlsx` with synthetic neutral examples.
+- Updated the bundled exception template for the public release and release documentation.
+
+
 ## 0.1.1 — 2026-12-29
 - **0.1.1 maintenance release: updated dependencies used by the Windows portable build.**
 - Updated the supported dependency ranges for PySide6-Essentials, xlrd, cryptography and PyInstaller.
